@@ -107,18 +107,17 @@ setShowReturnInvoice(false);
 
       <ul className="nav-links">
         <li><a href="#">Home</a></li>
-        <li><a href="#">About Us</a></li>
-        <li><a href="#">Products</a></li>
-        <li><a href="#">Gallery</a></li>
+        <li><a href="#">About Us</a></li>        
         <li><a href="#">Contact Us</a></li>
         <li><a href="#">Get a Quote</a></li>
       </ul>
 
+{/*
       <div className="nav-contact">
         <p>📞 +91 98765 43210</p>
         <p>✉ info@veeraenterprises.com</p>
       </div>
-
+*/}
       {/* Account dropdown */}
       
 <div className="nav-top-right">
@@ -487,8 +486,6 @@ setShowReturnInvoice(false);
                 <ul>
                   <li><a href="#">Home</a></li>
                   <li><a href="#">About Us</a></li>
-                  <li><a href="#">Products</a></li>
-                  <li><a href="#">Gallery</a></li>
                   <li><a href="#">Contact Us</a></li>
                   <li><a href="#">Get a Quote</a></li>
                 </ul>

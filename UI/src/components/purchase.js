@@ -729,7 +729,7 @@ const getBillAmount = () => {
               <td><input type="text" name="uomPer" value={detail.uomPer} onChange={(e) => handleDetailChange(index, e)} /></td>
               <td><input type="number" name="discountPercent" value={detail.discountPercent} onChange={(e) => handleDetailChange(index, e)} /></td>
               <td><input type="number" name="amount" value={detail.amount} onChange={(e) => handleDetailChange(index, e)} readOnly/></td>
-              <td><input type="number" name="gst" value={detail.gst} onChange={(e) => handleDetailChange(index, e)} readOnly /></td>
+              <td><input type="number" name="gst" value={detail.gst} onChange={(e) => handleDetailChange(index, e)} /></td>
               <td><input type="number" name="total" value={detail.total} onChange={(e) => handleDetailChange(index, e)} readOnly /></td>
               <td><button type="button" onClick={() => removeDetailRow(index)}>Remove</button></td>
             </tr>
