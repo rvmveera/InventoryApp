@@ -448,12 +448,12 @@ const getBillAmount = () => {
                 <td><input type="text" value={header.termsOfPayment}
                   onChange={(e) => setHeader({ ...header, termsOfPayment: e.target.value })} /></td>
               </tr>
-              <tr>
+              <tr style={{ display: "none" }}>
                 <td><label>Supplier Ref:</label></td>
                 <td><input type="text" value={header.supplierRef}
                   onChange={(e) => setHeader({ ...header, supplierRef: e.target.value })} /></td>
               </tr>
-              <tr>
+              <tr style={{ display: "none" }}>
                 <td><label>Other Reference:</label></td>
                 <td><input type="text" value={header.otherReference}
                   onChange={(e) => setHeader({ ...header, otherReference: e.target.value })} /></td>
@@ -521,7 +521,7 @@ const getBillAmount = () => {
                     <td>GST:</td>
                     <td>1234</td>
                   </tr>
-                  <tr>
+                  <tr style={{ display: "none" }}>
                 <td><label>Buyer Order No:</label></td>
                 <td><input type="text" value={header.buyerOrderNo} 
                 onChange={(e) => setHeader({ ...header, buyerOrderNo: e.target.value })} /></td>
@@ -542,7 +542,7 @@ const getBillAmount = () => {
                 <td><input type="date" value={header.buyerOrderDate} 
                onChange={(e) => setHeader({ ...header, buyerOrderDate: e.target.value })}  /></td>
               </tr>
-              <tr>
+              <tr style={{ display: "none" }}>
                 <td><label>Despatch Doc No:</label></td>
                 <td><input type="text" value={header.despatchDocNo}
                  onChange={(e) => setHeader({ ...header, despatchDocNo: e.target.value })}  /></td>
@@ -552,12 +552,12 @@ const getBillAmount = () => {
                 <td><input type="date" value={header.deliveryNoteDate} 
                  onChange={(e) => setHeader({ ...header, deliveryNoteDate: e.target.value })} /></td>
               </tr>
-              <tr>
+              <tr style={{ display: "none" }}>
                 <td><label>Despatched Through:</label></td>
                 <td><input type="text" value={header.despatchedThrough} 
                  onChange={(e) => setHeader({ ...header, despatchedThrough: e.target.value })} /></td>
               </tr>
-              <tr>
+              <tr style={{ display: "none" }}>
                 <td><label>Destination:</label></td>
                 <td><input type="text" value={header.destination} 
                  onChange={(e) => setHeader({ ...header, destination: e.target.value })} /></td>
@@ -655,17 +655,17 @@ const getBillAmount = () => {
                 <td><input type="text" name="buyerMobileNo" value={header.buyerMobileNo} 
                   onChange={(e) => setHeader({ ...header, buyerMobileNo: e.target.value })} /></td>
               </tr>
-              <tr>
+              <tr style={{ display: "none" }}>
                 <td><label>Bill of Lading No:</label></td>
                 <td><input type="text" name="billOfLadingNo" value={header.billOfLadingNo} 
                   onChange={(e) => setHeader({ ...header, billOfLadingNo: e.target.value })} /></td>
               </tr>
-              <tr>
+              <tr style={{ display: "none" }}>
                 <td><label>Vehicle No:</label></td>
                 <td><input type="text" name="vehicleNo" value={header.vehicleNo} 
                   onChange={(e) => setHeader({ ...header, vehicleNo: e.target.value })} /></td>
               </tr>
-              <tr>
+              <tr style={{ display: "none" }}>
                 <td><label>Terms of Delivery:</label></td>
                 <td><input type="text" name="termsOfDelivery" value={header.termsOfDelivery} 
                   onChange={(e) => setHeader({ ...header, termsOfDelivery: e.target.value })} /></td>
