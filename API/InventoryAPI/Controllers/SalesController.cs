@@ -452,9 +452,17 @@ namespace InventoryAPI.Controllers
                 header.Status = "R";
                 _context.InvoiceHeaders.Update(header);
 
+
+                if (_context.InvoiceDetails != null && _context.InvoiceDetails.ToList().Count > 0)
+                {
+
+                }
+
+                var details1 = _context.InvoiceDetails.ToList();
+
                 // 🔹 Fetch details
                 var details = await _context.InvoiceDetails
-                    .Where(d => d.InvoiceNumber == request.InvoiceNumber)
+                    .Where(d => d.InvoiceNumber.ToUpper() == request.InvoiceNumber.ToUpper())
                     .ToListAsync();
 
                 if (!details.Any())
