@@ -3,13 +3,25 @@ import Select from "react-select";
 import "../css/invoice.css";
 
 function Invoice() {
+
+  const emptyDetailRow = {
+    product: "",
+    hsnNumber: "",
+    quantity: "",
+    unit: "",
+    MRP: "",
+    gst: "",
+    amount: "",
+    availableQty: "",
+    taxAmount: ""
+  };
   const [invoiceFor, setinvoiceFor] = useState("");
   const [buyerAddress, setbuyerAddress] = useState("");
   const [invoiceNumber, setinvoiceNumber] = useState("");
 
   const [date, setDate] = useState("");
   const [details, setDetails] = useState([
-    { product: "", hsnNumber: "", quantity: "", unit: "", MRP: "", gst: "", amount: "", availableQty : "", taxAmount : "" }
+    { ...emptyDetailRow }
   ]);
 
   // Fetch product options once
@@ -119,7 +131,10 @@ const handleDetailChange = (index, field, value) => {
       throw new Error(`Report Error: ${reportResponse.status}`);
     }
 
-
+    setinvoiceFor("");
+    setbuyerAddress("");
+    setDate("");
+    setDetails([{ ...emptyDetailRow }]);
 
     // If API returns a PDF blob
     const blob = await reportResponse.blob();
