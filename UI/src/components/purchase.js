@@ -6,15 +6,53 @@ function PurchaseForm() {
   const [vendors, setVendors] = useState([]);
   const [selectedVendor, setSelectedVendor] = useState(null);
   const [consignee, setConsignee] = useState(null);
+  //const [consigneeData, setConsigneeData] = useState(null);
 const [goodsTypes, setGoodsTypes] = useState([]);
 const [isChecked, setIsChecked] = useState(false);
 const [goodsTypeId, setGoodsTypeId] = useState("");
  const [file, setFile] = useState(null);
 
  const API_BASE_URL = process.env.REACT_APP_API_URL;
-  const handleChange = (event) => {
-    setIsChecked(event.target.checked);
-  };
+ 
+
+const handleSameAsConsignee = (e) => {
+    const checked = e.target.checked;
+    setIsChecked(checked);
+
+    if (checked && consignee) {
+        setHeader(prev => ({
+            ...prev,
+            buyerName: consignee.consigneeName,
+            buyerAddress: [
+                consignee.addr1,
+                consignee.addr2,
+                consignee.addr3
+            ].filter(Boolean).join(", "),
+            buyerGST: consignee.gstin,
+            buyerState: consignee.state,
+            buyerCode: consignee.code,
+            buyerPlaceofsupply: consignee.placeOfSupply,
+            buyerContactName: consignee.contactName,
+            buyerEmail: consignee.email,
+            buyerMobileNo: consignee.mobileNo
+        }));
+    }
+    else if (!checked) {
+        setHeader(prev => ({
+            ...prev,
+            buyerName: "",
+            buyerAddress: "",
+            buyerGST: "",
+            buyerState: "",
+            buyerCode: "",
+            buyerPlaceofsupply: "",
+            buyerContactName: "",
+            buyerEmail: "",
+            buyerMobileNo: ""
+        }));
+    }
+};
+
  const handleFileChange = (event) => {
     setFile(event.target.files[0]);
   };
@@ -102,13 +140,23 @@ const [details, setDetails] = useState(initialDetails);
       .catch((err) => console.error("Error loading vendors:", err));
   }, []);
 
-  // Load consignee
-  useEffect(() => {
-    fetch(`${API_BASE_URL}/Consignee`) // 🔹 adjust endpoint
-      .then((res) => res.json())
-      .then((data) => setConsignee(data))
-      .catch((err) => console.error("Error loading consignee:", err));
-  }, []);
+  
+
+useEffect(() => {
+    const loadConsignee = async () => {
+        try {
+            const response = await fetch(`${API_BASE_URL}/Purchase/GetConsigneeDetails`);
+            if (!response.ok) return;
+            const data = await response.json();
+            setConsignee(data);
+        }
+        catch (err) {
+            console.error(err);
+        }
+    };
+
+    loadConsignee();
+}, []);
 
 
   const handleDownload = async () => {
@@ -488,11 +536,11 @@ const getBillAmount = () => {
                 <>
                   <tr>
                     <td style={{ width: "40%" }}><label>Name:</label></td>
-                    <td style={{ width: "60%" }}>{consignee.name}</td>
+                    <td style={{ width: "60%" }}>{consignee.consigneeName}</td>
                   </tr>
                   <tr>
                     <td><label>Address:</label></td>
-                    <td>{`${consignee.address1}, ${consignee.address2}, ${consignee.address3}`}</td>
+                    <td>{`${consignee.addr1}, ${consignee.addr2}, ${consignee.addr3}`}</td>
                   </tr>
                   <tr>
                     <td><label>GSTIN:</label></td>
@@ -582,7 +630,7 @@ const getBillAmount = () => {
             <input 
           type="checkbox" 
           checked={isChecked} 
-          onChange={handleChange} 
+          onChange={handleSameAsConsignee} 
         />
         Same as Consignee
     
