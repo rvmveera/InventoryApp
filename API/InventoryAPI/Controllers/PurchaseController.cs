@@ -320,6 +320,37 @@ namespace InventoryAPI.Controllers
             }
         }
 
+        [HttpGet("GetConsigneeDetails")]
+        public async Task<IActionResult> GetConsigneeDetails()
+        {
+            try
+            {
+                var consignee = _context.ConsigneeDetails
+                    .Select(x => new
+                    {
+                        x.Id,
+                        x.ConsigneeName,
+                        x.Addr1,
+                        x.Addr2,
+                        x.Addr3,
+                        x.GSTIN,
+                        x.Email,
+                        x.State,
+                        x.Code,
+                        x.PlaceOfSupply,
+                        x.ContactName,
+                        x.MobileNo
+                    })
+                    .FirstOrDefault();
+
+                return Ok(consignee);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
+        }
+
     }
 }
 
