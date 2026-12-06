@@ -103,6 +103,12 @@ const handleDetailChange = (index, field, value) => {
 
   const handleSubmit = async () => {
   const payload = buildInvoicePayload();
+
+// set GST flag, if atleast 1 row has gst, then 1 else 0
+const gstFlag = payload.details.some(
+  d => (parseFloat(d.gst) || 0) > 0
+) ? 1 : 0;
+
   console.log("Submitting invoice:", payload);
 
   try {
@@ -124,7 +130,7 @@ const handleDetailChange = (index, field, value) => {
     const reportResponse = await fetch(`${API_BASE_URL}/Sales/GetInvoiceReport`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ invoiceNumber: invNo })
+      body: JSON.stringify({ invoiceNumber: invNo, gstFlag : gstFlag })
     });
 
     if (!reportResponse.ok) {

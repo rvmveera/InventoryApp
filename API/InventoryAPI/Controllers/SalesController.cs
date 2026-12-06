@@ -268,16 +268,17 @@ namespace InventoryAPI.Controllers
             }
         }
 
-
-
-
         [HttpPost("GetInvoiceReport")]
         public async Task<IActionResult> GetInvoiceReport([FromBody] InvoiceReportRequest request)
         {
             string reportPath = "";
             try
             {
-                reportPath = Path.Combine(AppContext.BaseDirectory, "Reports", "RptInvoice.rdlc");
+                if (request.gstFlag == 1)
+                    reportPath = Path.Combine(AppContext.BaseDirectory, "Reports", "RptInvoice.rdlc");
+                else
+                    reportPath = Path.Combine(AppContext.BaseDirectory, "Reports", "RptInvoiceNogst.rdlc");
+
 
                 LocalReport report = new LocalReport();
                 report.LoadReportDefinition(System.IO.File.OpenRead(reportPath));
@@ -360,7 +361,7 @@ namespace InventoryAPI.Controllers
                 });
             }
         }
-
+               
         [HttpPost("GetInvoiceDetails")]
         public async Task<IActionResult> GetInvoiceDetails([FromBody] InvoiceReportRequest request)
         {
@@ -491,8 +492,7 @@ namespace InventoryAPI.Controllers
                 return StatusCode(500, new { message = "Error returning invoice", error = ex.Message });
             }
         }
-
-
+                
     }
 }
 
