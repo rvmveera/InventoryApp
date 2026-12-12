@@ -177,25 +177,34 @@ namespace InventoryAPI.Controllers
             if (invoiceDto == null || invoiceDto.Details == null || !invoiceDto.Details.Any())
                 return BadRequest("Invalid invoice data.");
             using var transaction = await _context.Database.BeginTransactionAsync();
+            InvoiceHeader lastInvoice = null;
+            string invSuffix = "";
 
             try
             {
-                // Generate next invoice number
-                var lastInvoice = await _context.InvoiceHeaders
-                    .OrderByDescending(h => h.Id)
+                string nextInvoiceNumber = "";
+                bool gstFlag = invoiceDto.Details.Any(x => x.Gst > 0);
+
+                invSuffix = gstFlag ? "VEINVG" : "VEINV";
+
+                lastInvoice = await _context.InvoiceHeaders
+                    .Where(x => x.InvoiceNumber.ToUpper().StartsWith(invSuffix))
+                    .Where(x => gstFlag || !x.InvoiceNumber.ToUpper().StartsWith("VEINVG"))
+                    .OrderByDescending(x => x.Id)
                     .FirstOrDefaultAsync();
 
-                string nextInvoiceNumber;
+
                 if (lastInvoice == null || string.IsNullOrEmpty(lastInvoice.InvoiceNumber))
                 {
-                    nextInvoiceNumber = "INV001";
+                    nextInvoiceNumber = invSuffix + "001";
                 }
                 else
                 {
                     // Extract numeric part
-                    var numericPart = int.Parse(lastInvoice.InvoiceNumber.Substring(3));
-                    nextInvoiceNumber = $"INV{(numericPart + 1).ToString("D3")}";
+                    var numericPart = int.Parse(lastInvoice.InvoiceNumber.Substring(3));                 
+                    nextInvoiceNumber = invSuffix + (numericPart + 1).ToString("D3");
                 }
+                
                 // Save header
                 var header = new InvoiceHeader
                 {
@@ -233,7 +242,11 @@ namespace InventoryAPI.Controllers
                         NetAmount = detailDto.NetAmount,
                         taxAmount = detailDto.TaxAmount
                     };
+                    
+                    
                     _context.InvoiceDetails.Add(detail);
+
+                    // if gst 
 
                     // Update inventory quantity
                     var inventory = await _context.InventoryMaster
