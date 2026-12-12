@@ -136,9 +136,9 @@
               <Paragraph>
                 <TextRuns>
                   <TextRun>
-                    <Value>Cons Addr1</Value>
+                    <Value>02/02M STV Kumaran Complex</Value>
                     <Style>
-                      <FontWeight>Bold</FontWeight>
+                      <FontWeight>Normal</FontWeight>
                     </Style>
                   </TextRun>
                 </TextRuns>
@@ -149,9 +149,22 @@
               <Paragraph>
                 <TextRuns>
                   <TextRun>
-                    <Value>Add2</Value>
+                    <Value>Thammampatti Main Road</Value>
                     <Style>
-                      <FontWeight>Bold</FontWeight>
+                      <FontWeight>Normal</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Right</TextAlign>
+                </Style>
+              </Paragraph>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Malliakarai , Attur, Salem - 636107</Value>
+                    <Style>
+                      <FontWeight>Normal</FontWeight>
                     </Style>
                   </TextRun>
                 </TextRuns>
@@ -163,7 +176,7 @@
             <rd:DefaultName>Textbox2</rd:DefaultName>
             <Top>1.10659cm</Top>
             <Left>9.88577cm</Left>
-            <Height>1.43889cm</Height>
+            <Height>1.67638cm</Height>
             <Width>8.06684cm</Width>
             <ZIndex>3</ZIndex>
             <Style>
@@ -1541,7 +1554,7 @@
             <Top>8.89061cm</Top>
             <Left>6.02031cm</Left>
             <Height>0.4095cm</Height>
-            <Width>6.39274cm</Width>
+            <Width>6.66791cm</Width>
             <ZIndex>15</ZIndex>
             <Style>
               <Border>
@@ -1827,6 +1840,7 @@ GST: </Value>
       <Prompt>ReportParameter1</Prompt>
     </ReportParameter>
   </ReportParameters>
+  
   <EmbeddedImages>
     <EmbeddedImage Name="logo">
       <MIMEType>image/jpeg</MIMEType>
