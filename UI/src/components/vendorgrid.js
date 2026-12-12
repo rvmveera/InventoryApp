@@ -97,11 +97,11 @@ const API_BASE_URL = process.env.REACT_APP_API_URL;
 
       setGroupTypes(formatted);
     } else {
-      console.error("Failed to fetch group types");
+      console.error("Failed to fetch goods type");
       setGroupTypes([]);
     }
   } catch (error) {
-    console.error("Error fetching group types:", error);
+    console.error("Error fetching goods type:", error);
     setGroupTypes([]);
   }
 };
@@ -130,13 +130,13 @@ const handleAddGroupType = async () => {
     });
 
     if (response.ok) {
-      alert("Group types added");
+      alert("Goods type added");
       setSelectedGoodsTypes([]);
       setComments("");
       handleDetails(selectedVendor);
     }
   } catch (error) {
-    console.error("Error while adding group types:", error);
+    console.error("Error while adding Goods type:", error);
   }
 };
 
@@ -201,13 +201,13 @@ const handleAddGroupType = async () => {
                 <td valign="top">
                   {/* ✅ Group Type Section */}
                   <div className="group-type">
-                    <h3>Group Type</h3>
+                    <h3>Goods Type</h3>
                     <Select
                       isMulti
                       options={goodsOptions}
                       value={selectedGoodsTypes}
                       onChange={setSelectedGoodsTypes}
-                      placeholder="Select goods types..."
+                      placeholder="Select goods type..."
                     />
 
                     <textarea
