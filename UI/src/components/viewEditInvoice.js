@@ -45,10 +45,23 @@ const ViewEditInvoice = () => {
         }
     };
 
-    const handlePrint = (invoiceNumber) => {
-        console.log("Print Invoice :", invoiceNumber);
+    const handlePrint = async (invNo) => {
+        console.log("Print Invoice :", invNo);
 
-        // Call your print API here
+        const reportResponse = await fetch(`${API_BASE_URL}/Sales/GetInvoiceReport`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ invoiceNumber: invNo, gstFlag : 1 })
+    });
+
+    if (!reportResponse.ok) {
+      throw new Error(`Report Error: ${reportResponse.status}`);
+    }
+
+    // If API returns a PDF blob
+    const blob = await reportResponse.blob();
+    const url = window.URL.createObjectURL(blob);
+    window.open(url, "_blank"); // opens the PDF in a new tab
     };
 
     const handleEdit = (invoiceNumber) => {
