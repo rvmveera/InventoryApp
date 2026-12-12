@@ -47,11 +47,12 @@ const ViewEditInvoice = () => {
 
     const handlePrint = async (invNo) => {
         console.log("Print Invoice :", invNo);
+const gstFlag = invNo?.toUpperCase().includes("G") ? 1 : 0;
 
         const reportResponse = await fetch(`${API_BASE_URL}/Sales/GetInvoiceReport`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ invoiceNumber: invNo, gstFlag : 1 })
+      body: JSON.stringify({ invoiceNumber: invNo, gstFlag : gstFlag })
     });
 
     if (!reportResponse.ok) {
