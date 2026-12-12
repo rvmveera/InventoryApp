@@ -169,7 +169,7 @@ namespace InventoryAPI.Controllers
                 });
             }
         }
-        
+
 
         [HttpPost("CreateInvoice")]
         public async Task<IActionResult> CreateInvoice([FromBody] InvoiceDto invoiceDto)
@@ -361,7 +361,7 @@ namespace InventoryAPI.Controllers
                 });
             }
         }
-               
+
         [HttpPost("GetInvoiceDetails")]
         public async Task<IActionResult> GetInvoiceDetails([FromBody] InvoiceReportRequest request)
         {
@@ -369,10 +369,10 @@ namespace InventoryAPI.Controllers
             {
                 // 🔹 Fetch header
                 var header = await _context.InvoiceHeaders
-                    .FirstOrDefaultAsync(h => h.InvoiceNumber == request.InvoiceNumber && 
+                    .FirstOrDefaultAsync(h => h.InvoiceNumber == request.InvoiceNumber &&
                     h.Status != "R");
 
-              
+
                 if (header == null)
                     return NotFound(new { message = $"Invoice {request.InvoiceNumber} not found." });
 
@@ -492,7 +492,32 @@ namespace InventoryAPI.Controllers
                 return StatusCode(500, new { message = "Error returning invoice", error = ex.Message });
             }
         }
-                
+
+        [HttpPost("GetAllInvoices")]
+        public async Task<IActionResult> GetAllInvoicesAsync()
+        {
+            try
+            {
+                var _invoices =  _context.InvoiceHeaders
+                    .Where(x => x.Status == "A")
+                    .OrderByDescending(x => x.InvoiceNumber)
+                    .Select(x => new InvoiceListDto
+                    {
+                        InvoiceId = x.Id,
+                        InvoiceNumber = x.InvoiceNumber,
+                        BuyerName = x.BuyerName,
+                        InvoiceDate = x.InvoiceDate,
+                        InvoiceTotal = x.InvoiceTotal
+                    })
+                    .ToList();
+
+                return Ok(_invoices);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = "Error fetching invoice details", error = ex.Message });
+            }
+        }
     }
 }
 
