@@ -1,0 +1,29 @@
+.invoice-page {
+    background: #f6f0ff;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.dashboard-header h3 {
+    color: #5b21b6;
+    font-weight: 700;
+}
+
+.dashboard-header p {
+    color: #7c6f99;
+}
+
+.invoice-link {
+    color: #6f42c1;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.invoice-link:hover {
+    text-decoration: underline;
+}
+
+.amount-cell {
+    color: #5b21b6;
+    font-weight: 700;
+}

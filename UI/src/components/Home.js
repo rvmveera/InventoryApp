@@ -11,6 +11,7 @@ import GoodsGST from "./goodsGST";
 import VendorPayments from "./vendorpayment";
 import Estimate from "./estimate";
 import Invoice from "./invoice";
+import ViewEditInvoice from "./viewEditInvoice"
 import AddInventoryPrice from "./addInventoryPrice";
 import ViewInventory from "./viewInventory";
 import ReturnInvoice from "./returnInvoice";
@@ -21,8 +22,6 @@ import sofa from  '../images/sofa.jpg'
 import processor from '../images/processor.jpg'
 import table from '../images/table.jpg'
 import 'bootstrap/dist/css/bootstrap.min.css';
-
-
 
 function Home() {
   const [inventoryOpen, setInventoryOpen] = useState(false);
@@ -40,7 +39,9 @@ const [salesOpen, setSalesOpen] = useState(false);
   const [showVendorPayments, setShowVendorPayments] = useState(false);
 
   const [showEstimate, setShowEstimate] = useState(false);
+
   const [showInvoice, setShowInvoice] = useState(false);
+  const[showViewEditInvoice, setShowViewEditInvoice] = useState(false);
 
 const [showAddInventoryPrice, setShowAddInventoryPrice] = useState(false);
 const [showViewInventory, setShowViewInventory] = useState(false);
@@ -86,6 +87,7 @@ const [showReturnInvoice, setShowReturnInvoice] = useState(false);
   setShowAddInventoryPrice(false);
   setShowViewInventory(false);
 setShowReturnInvoice(false);
+setShowViewEditInvoice(false);
   };
 
  return (
@@ -269,10 +271,21 @@ setShowReturnInvoice(false);
                 setShowInvoice(true);
               }}
             >
-              Invoice
+             Create Invoice
             </span>
           </div>
 
+<div className="dropdown">
+            <span
+              className="dropdown-item"
+              onClick={() => {
+                resetSections();
+                setShowViewEditInvoice(true);
+              }}
+            >
+             View/ Edit Invoice
+            </span>
+          </div>
           <div className="dropdown">
             <span
               className="dropdown-item"
@@ -362,6 +375,7 @@ setShowReturnInvoice(false);
       {showGoodsGST && <GoodsGST />}
       {isLoggedIn && showEstimate && <Estimate />}
       {isLoggedIn && showInvoice && <Invoice />}
+      {isLoggedIn && showViewEditInvoice && <ViewEditInvoice />}
       {isLoggedIn && showReturnInvoice && <ReturnInvoice />}
 
       {/* ================= LANDING PAGE (when not logged in) ================= */}
