@@ -76,10 +76,9 @@ const gstFlag = invNo?.toUpperCase().includes("G") ? 1 : 0;
             {
                 accessorKey: "invoiceNumber",
                 header: "Invoice No",
-                size: 150,
+                
                 Cell: ({ cell }) => (
-                    <span
-                        className="invoice-link"
+                    <span                        
                         onClick={() =>
                             handleEdit(cell.getValue())
                         }
@@ -96,7 +95,7 @@ const gstFlag = invNo?.toUpperCase().includes("G") ? 1 : 0;
             {
                 accessorKey: "invoiceDate",
                 header: "Invoice Date",
-                size: 150,
+                
                 Cell: ({ cell }) =>
                     new Date(cell.getValue())
                         .toLocaleDateString("en-GB")
@@ -104,7 +103,7 @@ const gstFlag = invNo?.toUpperCase().includes("G") ? 1 : 0;
             {
                 accessorKey: "invoiceTotal",
                 header: "Amount",
-                size: 150,
+                
                 Cell: ({ cell }) => (
                     <span className="amount-cell">
                         ₹ {Number(cell.getValue()).toLocaleString()}
@@ -114,7 +113,7 @@ const gstFlag = invNo?.toUpperCase().includes("G") ? 1 : 0;
             {
                 id: "actions",
                 header: "Actions",
-                size: 120,
+                
                 enableColumnFilter: false,
                 enableSorting: false,
                 Cell: ({ row }) => (
@@ -168,13 +167,12 @@ const gstFlag = invNo?.toUpperCase().includes("G") ? 1 : 0;
             <MaterialReactTable
                 columns={columns}
                 data={invoices}
-                state={{ isLoading: loading }}
-                enableColumnFilters
+                state={{ isLoading: loading }}                
                 enableGlobalFilter
                 enableSorting
                 enablePagination
                 enableDensityToggle
-                enableFullScreenToggle
+                enableColumnActions={false}
                 enableColumnOrdering
                 enableColumnResizing
                 initialState={{
@@ -184,13 +182,62 @@ const gstFlag = invNo?.toUpperCase().includes("G") ? 1 : 0;
                         pageSize: 10
                     }
                 }}
-                muiTablePaperProps={{
-                    elevation: 2,
-                    sx: {
-                        borderRadius: "12px"
-                    }
-                }}
-            />
+               
+
+    muiTablePaperProps={{
+    elevation: 4,
+    sx: {
+        width: "100%",
+        maxWidth: "100%",
+        backgroundColor: "#f8f5ff",
+        borderRadius: "16px",
+        overflow: "hidden",
+    }
+}}
+
+    muiTableHeadCellProps={{
+        sx: {
+            backgroundColor: "#ede7ff",
+            color: "#5b21b6",
+            fontWeight: 700,
+            fontSize: "14px",
+            borderBottom: "2px solid #d8b4fe",
+        }
+    }}
+
+    muiTableBodyRowProps={({ row }) => ({
+        sx: {
+            backgroundColor:
+                row.index % 2 === 0
+                    ? "#ffffff"
+                    : "#faf7ff",
+
+            "&:hover": {
+                backgroundColor: "#f1ebff",
+            }
+        }
+    })}
+
+    muiTopToolbarProps={{
+        sx: {
+            backgroundColor: "#f6f0ff",
+        }
+    }}
+
+    muiBottomToolbarProps={{
+        sx: {
+            backgroundColor: "#f6f0ff",
+        }
+    }}
+
+    muiSearchTextFieldProps={{
+        placeholder: "Search Invoices...",
+        sx: {
+            backgroundColor: "#ffffff",
+            borderRadius: "10px",
+        }
+    }}
+/>
         </div>
     );
 };

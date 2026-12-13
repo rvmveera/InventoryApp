@@ -2,6 +2,7 @@
     background: #f6f0ff;
     min-height: 100vh;
     padding: 20px;
+    width:100%
 }
 
 .dashboard-header h3 {

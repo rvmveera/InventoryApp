@@ -1,3 +1,16 @@
+
+
+import { useMemo } from "react";
+import { MaterialReactTable } from "material-react-table";
+
+import Box from "@mui/material/Box";
+import IconButton from "@mui/material/IconButton";
+import Tooltip from "@mui/material/Tooltip";
+
+import EditIcon from "@mui/icons-material/Edit";
+import DeleteIcon from "@mui/icons-material/Delete";
+import InfoIcon from "@mui/icons-material/Info";
+
 import React, { useEffect, useState } from "react";
 import Select from "react-select";   // ✅ react-select for multi dropdown
 import "../css/vendorgrid.css";
@@ -140,7 +153,84 @@ const handleAddGroupType = async () => {
   }
 };
 
-  if (loading) return <p>Loading vendors...</p>;
+  
+
+const columns = useMemo(
+  () => [
+    {
+      accessorKey: "vendorName",
+      header: "Vendor Name",
+      size: 180,
+    },
+    {
+      accessorKey: "address1",
+      header: "Address 1",
+      size: 150,
+    },
+    {
+      accessorKey: "contactNo1",
+      header: "Contact No 1",
+      size: 140,
+    },
+    {
+      accessorKey: "contactNo2",
+      header: "Contact No 2",
+      size: 140,
+    },
+    {
+      id: "actions",
+      header: "Actions",
+      size: 140,
+      enableSorting: false,
+      enableColumnFilter: false,
+
+      Cell: ({ row }) => (
+        <Box
+          sx={{
+            display: "flex",
+            gap: "4px",
+          }}
+        >
+          <Tooltip title="Edit Vendor">
+            <IconButton
+              color="primary"
+              size="small"
+              onClick={() => handleEdit(row.original)}
+            >
+              <EditIcon />
+            </IconButton>
+          </Tooltip>
+
+          <Tooltip title="Delete Vendor">
+            <IconButton
+              color="error"
+              size="small"
+              onClick={() =>
+                handleDelete(row.original.vendorId)
+              }
+            >
+              <DeleteIcon />
+            </IconButton>
+          </Tooltip>
+
+          <Tooltip title="Details">
+            <IconButton
+              color="secondary"
+              size="small"
+              onClick={() =>
+                handleDetails(row.original)
+              }
+            >
+              <InfoIcon />
+            </IconButton>
+          </Tooltip>
+        </Box>
+      ),
+    },
+  ],
+  [vendors]
+);
+if (loading) return <p>Loading vendors...</p>;
 
   return (
     <div className="vendor-grid">
@@ -148,88 +238,181 @@ const handleAddGroupType = async () => {
       <table>
         <tr>
           <td valign="top" width="50%">
-            <table>
-              <thead>
-                <tr>
-                  <th>Vendor Name</th>
-                  <th>Address 1</th>
-                  <th>Contact No 1</th>
-                  <th>Contact No 2</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {vendors.map((v) => (
-                  <tr key={v.vendorId}>
-                    <td>{v.vendorName}</td>
-                    <td>{v.address1}</td>
-                    <td>{v.contactNo1}</td>
-                    <td>{v.contactNo2}</td>
-                    <td>
-                      <button onClick={() => handleEdit(v)}>Edit</button>
-                      <button onClick={() => handleDelete(v.vendorId)}>Delete</button>
-                      <button onClick={() => handleDetails(v)}>Details</button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+  <MaterialReactTable
+    columns={columns}
+    data={vendors}
+
+    
+    enableGlobalFilter
+    enableSorting
+    enablePagination
+    enableColumnResizing
+enableColumnActions={false}
+    layoutMode="grid-no-grow"
+
+    initialState={{
+        showGlobalFilter: true,
+        pagination: {
+            pageIndex: 0,
+            pageSize: 10
+        }
+    }}
+
+    muiTablePaperProps={{
+        elevation: 4,
+        sx: {
+            backgroundColor: "#f8f5ff",
+            borderRadius: "16px",
+            overflow: "hidden",
+        }
+    }}
+
+    muiTableHeadCellProps={{
+        sx: {
+            backgroundColor: "#ede7ff",
+            color: "#5b21b6",
+            fontWeight: 700,
+            fontSize: "14px",
+            borderBottom: "2px solid #d8b4fe",
+        }
+    }}
+
+    muiTableBodyRowProps={({ row }) => ({
+        sx: {
+            backgroundColor:
+                row.index % 2 === 0
+                    ? "#ffffff"
+                    : "#faf7ff",
+
+            "&:hover": {
+                backgroundColor: "#f1ebff",
+            }
+        }
+    })}
+
+    muiTopToolbarProps={{
+        sx: {
+            backgroundColor: "#f6f0ff",
+        }
+    }}
+
+    muiBottomToolbarProps={{
+        sx: {
+            backgroundColor: "#f6f0ff",
+        }
+    }}
+
+    muiSearchTextFieldProps={{
+        placeholder: "Search Vendors...",
+        sx: {
+            backgroundColor: "#ffffff",
+            borderRadius: "10px",
+        }
+    }}
+/>
           </td>
 
-          <td>
-            <table valign="top">
-              <tr>
-                <td width="50%" valign="top">
-                  {/* ✅ Popup Modal */}
-                  {selectedVendor && (
-                    <div className="popup-overlay">
-                      <div className="popup-content">
-                        <h3>Vendor Details</h3>
-                        <p><strong>Name:</strong> {selectedVendor.vendorName}</p>
-                        <p><strong>Address 1:</strong> {selectedVendor.address1}</p>
-                        <p><strong>Address 2:</strong> {selectedVendor.address2}</p>
-                        <p><strong>Address 3:</strong> {selectedVendor.address3}</p>
-                        <p><strong>GST Number:</strong> {selectedVendor.gstNumber}</p>
-                        <p><strong>Contact No 1:</strong> {selectedVendor.contactNo1}</p>
-                        <p><strong>Contact No 2:</strong> {selectedVendor.contactNo2}</p>
-                        <button onClick={closePopup}>Close</button>
-                      </div>
-                    </div>
-                  )}
-                </td>
+          <td valign="top">
+            
+<div className="row mt-3">
 
-                <td valign="top">
-                  {/* ✅ Group Type Section */}
-                  <div className="group-type">
-                    <h3>Goods Type</h3>
-                    <Select
-                      isMulti
-                      options={goodsOptions}
-                      value={selectedGoodsTypes}
-                      onChange={setSelectedGoodsTypes}
-                      placeholder="Select goods type..."
-                    />
+    <div className="col-md-6">
 
-                    <textarea
-                      value={comments}
-                      onChange={(e) => setComments(e.target.value)}
-                      placeholder="Enter comments"
-                      rows={3}
-                      style={{ width: "100%", marginTop: "8px" }}
-                    />
+        {selectedVendor && (
+            <div className="vendor-details-card">
 
-                    <button onClick={handleAddGroupType}>Add</button>
+                <div className="card-title">
+                    Vendor Details
+                </div>
 
-                   <ul>
-  {groupTypes.map((g, index) => (
-    <li key={index}>{g.displayText}</li>
-  ))}
-</ul>
+                <div className="detail-row">
+                    <span>Name</span>
+                    <strong>{selectedVendor.vendorName}</strong>
+                </div>
 
-                  </div>
-                </td>
-              </tr>
-            </table>
+                <div className="detail-row">
+                    <span>Address 1</span>
+                    <strong>{selectedVendor.address1}</strong>
+                </div>
+
+                <div className="detail-row">
+                    <span>Address 2</span>
+                    <strong>{selectedVendor.address2}</strong>
+                </div>
+
+                <div className="detail-row">
+                    <span>Address 3</span>
+                    <strong>{selectedVendor.address3}</strong>
+                </div>
+
+                <div className="detail-row">
+                    <span>GST Number</span>
+                    <strong>{selectedVendor.gstNumber}</strong>
+                </div>
+
+                <div className="detail-row">
+                    <span>Contact No 1</span>
+                    <strong>{selectedVendor.contactNo1}</strong>
+                </div>
+
+                <div className="detail-row">
+                    <span>Contact No 2</span>
+                    <strong>{selectedVendor.contactNo2}</strong>
+                </div>
+
+                
+            </div>
+        )}
+
+    </div>
+
+    <div className="col-md-6">
+
+        <div className="goods-type-card">
+
+            <div className="card-title">
+                Goods Type
+            </div>
+
+            <Select
+                isMulti
+                options={goodsOptions}
+                value={selectedGoodsTypes}
+                onChange={setSelectedGoodsTypes}
+                placeholder="Select Goods Type..."
+            />
+
+            <textarea
+                className="comment-box"
+                value={comments}
+                onChange={(e) =>
+                    setComments(e.target.value)
+                }
+                placeholder="Enter comments"
+            />
+
+            <button
+                className="add-btn"
+                onClick={handleAddGroupType}
+            >
+                Add Goods Type
+            </button>
+
+            <ul className="goods-list">
+                {groupTypes.map((g, index) => (
+                    <li key={index}>
+                        {g.displayText}
+                    </li>
+                ))}
+            </ul>
+
+        </div>
+
+    </div>
+
+</div>
+
+
           </td>
         </tr>
       </table>
