@@ -6,15 +6,53 @@ function PurchaseForm() {
   const [vendors, setVendors] = useState([]);
   const [selectedVendor, setSelectedVendor] = useState(null);
   const [consignee, setConsignee] = useState(null);
+  //const [consigneeData, setConsigneeData] = useState(null);
 const [goodsTypes, setGoodsTypes] = useState([]);
 const [isChecked, setIsChecked] = useState(false);
 const [goodsTypeId, setGoodsTypeId] = useState("");
  const [file, setFile] = useState(null);
 
  const API_BASE_URL = process.env.REACT_APP_API_URL;
-  const handleChange = (event) => {
-    setIsChecked(event.target.checked);
-  };
+ 
+
+const handleSameAsConsignee = (e) => {
+    const checked = e.target.checked;
+    setIsChecked(checked);
+
+    if (checked && consignee) {
+        setHeader(prev => ({
+            ...prev,
+            buyerName: consignee.consigneeName,
+            buyerAddress: [
+                consignee.addr1,
+                consignee.addr2,
+                consignee.addr3
+            ].filter(Boolean).join(", "),
+            buyerGST: consignee.gstin,
+            buyerState: consignee.state,
+            buyerCode: consignee.code,
+            buyerPlaceofsupply: consignee.placeOfSupply,
+            buyerContactName: consignee.contactName,
+            buyerEmail: consignee.email,
+            buyerMobileNo: consignee.mobileNo
+        }));
+    }
+    else if (!checked) {
+        setHeader(prev => ({
+            ...prev,
+            buyerName: "",
+            buyerAddress: "",
+            buyerGST: "",
+            buyerState: "",
+            buyerCode: "",
+            buyerPlaceofsupply: "",
+            buyerContactName: "",
+            buyerEmail: "",
+            buyerMobileNo: ""
+        }));
+    }
+};
+
  const handleFileChange = (event) => {
     setFile(event.target.files[0]);
   };
@@ -46,51 +84,54 @@ const [goodsTypeId, setGoodsTypeId] = useState("");
     }
   };
 
-  const [header, setHeader] = useState({
-    vendorId: "",
-    buyerName: "",
-    buyerAddress: "",
-    buyerGST: "",
-    buyerEmail: "",
-    buyerState: "",
-    buyerCode: "",
-    buyerPlaceofsupply: "",
-    buyerContactName: "",
-    buyerMobileNo: "",
-    invoiceNo : "",
-ewayBillNo: "",
-invoiceDate: "",
-deliveryNote: "",
-termsOfPayment: "",
-supplierRef: "",
-otherReference: "",
-buyerOrderNo: "",
-buyerOrderDate: "",
-despatchDocNo: "",
-deliveryNoteDate: "",
-despatchedThrough: "",
-destination: "",
-billOfLadingNo: "",
-vehicleNo: "",
-termsOfDelivery: "",
-totalBillAmount : ""
-  });
+const initialHeader = {
+  vendorId: "",
+  buyerName: "",
+  buyerAddress: "",
+  buyerGST: "",
+  buyerEmail: "",
+  buyerState: "",
+  buyerCode: "",
+  buyerPlaceofsupply: "",
+  buyerContactName: "",
+  buyerMobileNo: "",
+  invoiceNo: "",
+  ewayBillNo: "",
+  invoiceDate: "",
+  deliveryNote: "",
+  termsOfPayment: "",
+  supplierRef: "",
+  otherReference: "",
+  buyerOrderNo: "",
+  buyerOrderDate: "",
+  despatchDocNo: "",
+  deliveryNoteDate: "",
+  despatchedThrough: "",
+  destination: "",
+  billOfLadingNo: "",
+  vehicleNo: "",
+  termsOfDelivery: "",
+  totalBillAmount: ""
+};
 
-  const [details, setDetails] = useState([
-    {
-      goods_ServiceDesc: "",
-      hsnSac: "",
-      quantity: "",
-      rate: "",
-      uomPer: "",
-      discountPercent: "",
-      amount: "",
-      gst: "",
-      total: "",
-      goodsTypeId : ""
-    }
-  ]);
+const initialDetails = [
+  {
+    goods_ServiceDesc: "",
+    hsnSac: "",
+    quantity: "",
+    rate: "",
+    mrp: "",
+    uomPer: "",
+    discountPercent: "",
+    amount: "",
+    gst: "",
+    total: "",
+    goodsTypeId: ""
+  }
+];
 
+const [header, setHeader] = useState(initialHeader);
+const [details, setDetails] = useState(initialDetails);
   // Load vendors
   useEffect(() => {
     fetch(`${API_BASE_URL}/Vendors`)
@@ -99,13 +140,23 @@ totalBillAmount : ""
       .catch((err) => console.error("Error loading vendors:", err));
   }, []);
 
-  // Load consignee
-  useEffect(() => {
-    fetch(`${API_BASE_URL}/Consignee`) // 🔹 adjust endpoint
-      .then((res) => res.json())
-      .then((data) => setConsignee(data))
-      .catch((err) => console.error("Error loading consignee:", err));
-  }, []);
+  
+
+useEffect(() => {
+    const loadConsignee = async () => {
+        try {
+            const response = await fetch(`${API_BASE_URL}/Purchase/GetConsigneeDetails`);
+            if (!response.ok) return;
+            const data = await response.json();
+            setConsignee(data);
+        }
+        catch (err) {
+            console.error(err);
+        }
+    };
+
+    loadConsignee();
+}, []);
 
 
   const handleDownload = async () => {
@@ -221,6 +272,7 @@ const handleDetailChange = (index, e) => {
         hsnSac: "",
         quantity: "",
         rate: "",
+        mrp:"",
         uomPer: "",
         discountPercent: "",
         amount: "",
@@ -279,6 +331,7 @@ totalBillAmount : header.totalBillAmount,
       hsnSac: d.hsnSac,
       quantity: Number(d.quantity),
       rate: Number(d.rate),
+      mrp : Number(d.mrp),
       uomPer: d.uomPer,
       discountPercent: Number(d.discountPercent) || 0,
       amount: Number(d.amount),
@@ -301,6 +354,18 @@ totalBillAmount : header.totalBillAmount,
       const data = await response.json();
       alert(`Purchase #${data.id} saved successfully!`);
       console.log("Saved purchase:", data);
+      // Clear all header fields
+    setHeader({ ...initialHeader });
+
+    // Clear all detail fields and retain one empty row
+    setDetails([...initialDetails]);
+
+    // Clear selected vendor
+  setSelectedVendor(null);
+
+  // Clear consignee
+  setConsignee(null)
+
     } else {
       const errorData = await response.json();
       console.error("Failed to save purchase:", errorData);
@@ -431,12 +496,12 @@ const getBillAmount = () => {
                 <td><input type="text" value={header.termsOfPayment}
                   onChange={(e) => setHeader({ ...header, termsOfPayment: e.target.value })} /></td>
               </tr>
-              <tr>
+              <tr style={{ display: "none" }}>
                 <td><label>Supplier Ref:</label></td>
                 <td><input type="text" value={header.supplierRef}
                   onChange={(e) => setHeader({ ...header, supplierRef: e.target.value })} /></td>
               </tr>
-              <tr>
+              <tr style={{ display: "none" }}>
                 <td><label>Other Reference:</label></td>
                 <td><input type="text" value={header.otherReference}
                   onChange={(e) => setHeader({ ...header, otherReference: e.target.value })} /></td>
@@ -471,11 +536,11 @@ const getBillAmount = () => {
                 <>
                   <tr>
                     <td style={{ width: "40%" }}><label>Name:</label></td>
-                    <td style={{ width: "60%" }}>{consignee.name}</td>
+                    <td style={{ width: "60%" }}>{consignee.consigneeName}</td>
                   </tr>
                   <tr>
                     <td><label>Address:</label></td>
-                    <td>{`${consignee.address1}, ${consignee.address2}, ${consignee.address3}`}</td>
+                    <td>{`${consignee.addr1}, ${consignee.addr2}, ${consignee.addr3}`}</td>
                   </tr>
                   <tr>
                     <td><label>GSTIN:</label></td>
@@ -504,7 +569,7 @@ const getBillAmount = () => {
                     <td>GST:</td>
                     <td>1234</td>
                   </tr>
-                  <tr>
+                  <tr style={{ display: "none" }}>
                 <td><label>Buyer Order No:</label></td>
                 <td><input type="text" value={header.buyerOrderNo} 
                 onChange={(e) => setHeader({ ...header, buyerOrderNo: e.target.value })} /></td>
@@ -525,7 +590,7 @@ const getBillAmount = () => {
                 <td><input type="date" value={header.buyerOrderDate} 
                onChange={(e) => setHeader({ ...header, buyerOrderDate: e.target.value })}  /></td>
               </tr>
-              <tr>
+              <tr style={{ display: "none" }}>
                 <td><label>Despatch Doc No:</label></td>
                 <td><input type="text" value={header.despatchDocNo}
                  onChange={(e) => setHeader({ ...header, despatchDocNo: e.target.value })}  /></td>
@@ -535,12 +600,12 @@ const getBillAmount = () => {
                 <td><input type="date" value={header.deliveryNoteDate} 
                  onChange={(e) => setHeader({ ...header, deliveryNoteDate: e.target.value })} /></td>
               </tr>
-              <tr>
+              <tr style={{ display: "none" }}>
                 <td><label>Despatched Through:</label></td>
                 <td><input type="text" value={header.despatchedThrough} 
                  onChange={(e) => setHeader({ ...header, despatchedThrough: e.target.value })} /></td>
               </tr>
-              <tr>
+              <tr style={{ display: "none" }}>
                 <td><label>Destination:</label></td>
                 <td><input type="text" value={header.destination} 
                  onChange={(e) => setHeader({ ...header, destination: e.target.value })} /></td>
@@ -565,7 +630,7 @@ const getBillAmount = () => {
             <input 
           type="checkbox" 
           checked={isChecked} 
-          onChange={handleChange} 
+          onChange={handleSameAsConsignee} 
         />
         Same as Consignee
     
@@ -638,17 +703,17 @@ const getBillAmount = () => {
                 <td><input type="text" name="buyerMobileNo" value={header.buyerMobileNo} 
                   onChange={(e) => setHeader({ ...header, buyerMobileNo: e.target.value })} /></td>
               </tr>
-              <tr>
+              <tr style={{ display: "none" }}>
                 <td><label>Bill of Lading No:</label></td>
                 <td><input type="text" name="billOfLadingNo" value={header.billOfLadingNo} 
                   onChange={(e) => setHeader({ ...header, billOfLadingNo: e.target.value })} /></td>
               </tr>
-              <tr>
+              <tr style={{ display: "none" }}>
                 <td><label>Vehicle No:</label></td>
                 <td><input type="text" name="vehicleNo" value={header.vehicleNo} 
                   onChange={(e) => setHeader({ ...header, vehicleNo: e.target.value })} /></td>
               </tr>
-              <tr>
+              <tr style={{ display: "none" }}>
                 <td><label>Terms of Delivery:</label></td>
                 <td><input type="text" name="termsOfDelivery" value={header.termsOfDelivery} 
                   onChange={(e) => setHeader({ ...header, termsOfDelivery: e.target.value })} /></td>
@@ -675,6 +740,7 @@ const getBillAmount = () => {
             <th>HSN/SAC</th>
             <th>Quantity</th>
             <th>Rate</th>
+            <th>MRP [Selling Price]</th>
             <th>UOM</th>
             <th>Discount %</th>
             <th>Amount</th>
@@ -706,10 +772,12 @@ const getBillAmount = () => {
               <td><input type="text" name="hsnSac" value={detail.hsnSac} onChange={(e) => handleDetailChange(index, e)} /></td>
               <td><input type="number" name="quantity" value={detail.quantity} onChange={(e) => handleDetailChange(index, e)} /></td>
               <td><input type="number" name="rate" value={detail.rate} onChange={(e) => handleDetailChange(index, e)} /></td>
+<td><input type="number" name="mrp" value={detail.mrp} onChange={(e) => handleDetailChange(index, e)} /></td>
+
               <td><input type="text" name="uomPer" value={detail.uomPer} onChange={(e) => handleDetailChange(index, e)} /></td>
               <td><input type="number" name="discountPercent" value={detail.discountPercent} onChange={(e) => handleDetailChange(index, e)} /></td>
               <td><input type="number" name="amount" value={detail.amount} onChange={(e) => handleDetailChange(index, e)} readOnly/></td>
-              <td><input type="number" name="gst" value={detail.gst} onChange={(e) => handleDetailChange(index, e)} readOnly /></td>
+              <td><input type="number" name="gst" value={detail.gst} onChange={(e) => handleDetailChange(index, e)} /></td>
               <td><input type="number" name="total" value={detail.total} onChange={(e) => handleDetailChange(index, e)} readOnly /></td>
               <td><button type="button" onClick={() => removeDetailRow(index)}>Remove</button></td>
             </tr>

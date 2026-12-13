@@ -33,7 +33,7 @@ namespace InventoryAPI.Controllers
                 BillAmount = purchaseHeader.totalBillAmount,  // or whichever field represents bill amount
                 OutstandingAmount = purchaseHeader.totalBillAmount, // initially equal to bill amount
                 PurchaseId = purchaseHeader.Id,           // link to the saved purchase
-                
+
             };
 
             _context.VendorPayments.Add(vendorPayment);
@@ -317,6 +317,37 @@ namespace InventoryAPI.Controllers
             {
                 await transaction.RollbackAsync();
                 return StatusCode(500, $"Error saving purchases: {ex.Message}");
+            }
+        }
+
+        [HttpGet("GetConsigneeDetails")]
+        public async Task<IActionResult> GetConsigneeDetails()
+        {
+            try
+            {
+                var consignee = _context.ConsigneeDetails
+                    .Select(x => new
+                    {
+                        x.Id,
+                        x.ConsigneeName,
+                        x.Addr1,
+                        x.Addr2,
+                        x.Addr3,
+                        x.GSTIN,
+                        x.Email,
+                        x.State,
+                        x.Code,
+                        x.PlaceOfSupply,
+                        x.ContactName,
+                        x.MobileNo
+                    })
+                    .FirstOrDefault();
+
+                return Ok(consignee);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
             }
         }
 

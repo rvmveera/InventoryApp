@@ -1,38 +1,112 @@
 .vendor-grid {
-  max-width: 90%;
-  margin: 20px auto;
-  padding: 20px;
-  background: #fff;
-  border: 1px solid #ccc;
-  border-radius: 8px;
+    background: #f6f0ff;
+    min-height: 100vh;
+    padding: 15px;
 }
 
 .vendor-grid h2 {
-  text-align: center;
-  margin-bottom: 15px;
+    color: #5b21b6;
+    font-weight: 700;
+    margin-bottom: 15px;
 }
 
-.vendor-grid table {
-  width: 100%;
-  border-collapse: collapse;
+.vendor-grid .MuiIconButton-root {
+    border-radius: 8px;
 }
 
-.vendor-grid th,
-.vendor-grid td {
-  border: 1px solid #ddd;
-  padding: 8px;
-  text-align: left;
+.vendor-grid .MuiIconButton-colorPrimary {
+    background: #e0e7ff;
 }
 
-.vendor-grid th {
-  background-color: #007bff;
-  color: white;
+.vendor-grid .MuiIconButton-colorError {
+    background: #fee2e2;
 }
 
-.vendor-grid tr:nth-child(even) {
-  background-color: #f9f9f9;
+.vendor-grid .MuiIconButton-colorSecondary {
+    background: #f3e8ff;
 }
 
-.vendor-grid tr:hover {
-  background-color: #f1f1f1;
+.vendor-details-card,
+.goods-type-card {
+    background: #faf7ff;
+    border: 1px solid #e9d5ff;
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    min-height: 450px;
+}
+
+.card-title {
+    color: #5b21b6;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #e9d5ff;
+    padding-bottom: 8px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    padding: 8px;
+    background: #f6f0ff;
+    border-radius: 8px;
+}
+
+.detail-row span {
+    color: #6b7280;
+}
+
+.detail-row strong {
+    color: #4c1d95;
+}
+
+.comment-box {
+    width: 100%;
+    margin-top: 12px;
+    border: 1px solid #d8b4fe;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.goods-list {
+    margin-top: 15px;
+    padding-left: 18px;
+}
+
+.goods-list li {
+    background: #f6f0ff;
+    margin-bottom: 6px;
+    padding: 8px;
+    border-radius: 6px;
+    color: #4c1d95;
+}
+
+.add-btn {
+    margin-top: 10px;
+    background: #7c3aed;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
+.add-btn:hover {
+    background: #6d28d9;
+}
+
+.close-btn {
+    margin-top: 15px;
+    background: #ef4444;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
+.close-btn:hover {
+    background: #dc2626;
 }
