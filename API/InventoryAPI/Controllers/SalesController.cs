@@ -201,7 +201,9 @@ namespace InventoryAPI.Controllers
                 else
                 {
                     // Extract numeric part
-                    var numericPart = int.Parse(lastInvoice.InvoiceNumber.Substring(3));                 
+
+                    var numericPart = (gstFlag) ? int.Parse(lastInvoice.InvoiceNumber.Substring(6)) :
+                        int.Parse(lastInvoice.InvoiceNumber.Substring(5));
                     nextInvoiceNumber = invSuffix + (numericPart + 1).ToString("D3");
                 }
                 
