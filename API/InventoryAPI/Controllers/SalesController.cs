@@ -346,6 +346,7 @@ namespace InventoryAPI.Controllers
                 var parameters = new[]
                 {
         new ReportParameter("InvoiceFor", header.BuyerName ?? string.Empty),
+        new ReportParameter("CustAddress", header.BuyerAddress ?? string.Empty),
         new ReportParameter("InvoiceDate", header.InvoiceDate.ToString("dd-MMM-yyyy")),
         new ReportParameter("InvoiceNumber", header.InvoiceNumber ?? string.Empty),
         new ReportParameter("InvoiceTotalAmount", header.InvoiceTotal.ToString("N2")),
