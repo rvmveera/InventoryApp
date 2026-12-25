@@ -10,6 +10,8 @@
         public decimal GSTPercent { get; set; }
         public string hsnSac { get; set; }
         public decimal MRP { get; set; }
+        public decimal? sellingPrice { get; set; }
+        public byte[]? productImage { get; set; }
     }
 
     public class AvailableInventoryDto {

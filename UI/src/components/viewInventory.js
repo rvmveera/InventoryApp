@@ -51,6 +51,15 @@ const [selectedProductId, setSelectedProductId] = useState(null);
           p => p.goodsType.trim() === selectedCategory.trim()
         );
 
+         // Convert Base64 image to displayable image
+  const getProductImage = (productImage) => {
+    if (!productImage) {
+      return noImage;
+    }
+
+    return `data:image/jpeg;base64,${productImage}`;
+  };
+
   return (
     <div>
 <h2>Product Inventory</h2>
@@ -72,7 +81,15 @@ const [selectedProductId, setSelectedProductId] = useState(null);
       <div className="grid-container">
         {filteredProducts.map((item, index) => (
           <div key={index} className="tile">
-            <img src={noImage} className="tile-image" alt={item.goods_ServiceDesc} />
+           <img
+              src={getProductImage(item.productImage)}
+              className="tile-image"
+              alt={item.goods_ServiceDesc}
+              onError={(e) => {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src = noImage;
+              }}
+            />
             <div className="tile-details">
               <h3>Category: {item.goodsType}</h3>
               <p>Product: {item.goods_ServiceDesc}</p>

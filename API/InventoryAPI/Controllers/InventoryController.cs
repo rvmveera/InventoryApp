@@ -66,7 +66,9 @@ public class InventoryController : ControllerBase
                         AvailableQty = im.availableQty ?? 0,
                         GSTPercent = gt.GSTpercent,
                         hsnSac = im.hsnSac ?? "",
-                        MRP = Convert.ToDecimal(ip.MRP)
+                        MRP = Convert.ToDecimal(ip.MRP),
+                        sellingPrice = Convert.ToDecimal(ip.sellingPrice),
+                        productImage = im.productImage
                     };
 
         var result = await query.ToListAsync();
