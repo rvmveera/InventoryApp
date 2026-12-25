@@ -1,12 +1,16 @@
 import React, { useEffect, useState } from "react";
 import "../css/viewInventory.css"; // optional CSS file
 import noImage from "../images/noImage.jpg";
+import AddProductInfo from "./addProductInfo";
+
 
 const ViewInventory = () => {
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState("All");
 const API_BASE_URL = process.env.REACT_APP_API_URL;
+const [showProductPopup, setShowProductPopup] = useState(false);
+const [selectedProductId, setSelectedProductId] = useState(null);
 
   useEffect(() => {
     // Call your API using POST
@@ -32,6 +36,12 @@ const API_BASE_URL = process.env.REACT_APP_API_URL;
       })
       .catch(error => console.error("Error fetching stock:", error));
   }, []);
+
+
+  const handleProductInfo = (id) => {
+  setSelectedProductId(id);
+  setShowProductPopup(true);
+};
 
   // Filter products based on selected category
   const filteredProducts =
@@ -67,10 +77,27 @@ const API_BASE_URL = process.env.REACT_APP_API_URL;
               <h3>Category: {item.goodsType}</h3>
               <p>Product: {item.goods_ServiceDesc}</p>
               <p>Count : {item.availableQty}</p>
+             <button className="product-info-btn"
+  type="button"
+  onClick={() => handleProductInfo(item.inventoryId)}
+>
+  Add/ View Product Info
+</button>
             </div>
           </div>
         ))}
       </div>
+
+       {/* ADD PRODUCT INFO POPUP HERE */}
+      <AddProductInfo
+        isOpen={showProductPopup}
+        productId={selectedProductId}
+        API_BASE_URL={API_BASE_URL}
+        onClose={() => {
+          setShowProductPopup(false);
+          setSelectedProductId(null);
+        }}
+      />
     </div>
   );
 };

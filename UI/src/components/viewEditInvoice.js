@@ -3,14 +3,16 @@ import { MaterialReactTable } from "material-react-table";
 import { Box, IconButton, Tooltip } from "@mui/material";
 import PrintIcon from "@mui/icons-material/Print";
 import EditIcon from "@mui/icons-material/Edit";
-
 import "../css/viewEditInvoice.css";
+import Invoice from "./invoice";
 
 const API_BASE_URL = process.env.REACT_APP_API_URL;
 
 const ViewEditInvoice = () => {
     const [invoices, setInvoices] = useState([]);
     const [loading, setLoading] = useState(false);
+const [showInvoice, setShowInvoice] = useState(false);
+const [selectedInvoice, setSelectedInvoice] = useState(null);
 
     useEffect(() => {
         getInvoices();
@@ -66,10 +68,11 @@ const gstFlag = invNo?.toUpperCase().includes("G") ? 1 : 0;
     };
 
     const handleEdit = (invoiceNumber) => {
-        console.log("Edit Invoice :", invoiceNumber);
-
-        // navigate(`/invoice/edit/${invoiceNumber}`);
+        setSelectedInvoice(invoiceNumber);
+        setShowInvoice(true);
     };
+
+    
 
     const columns = useMemo(
         () => [
@@ -156,6 +159,13 @@ const gstFlag = invNo?.toUpperCase().includes("G") ? 1 : 0;
         ],
         []
     );
+    if (showInvoice) {
+        return (
+            <Invoice
+                invoiceNumber={selectedInvoice}
+            />
+        );
+    }
 
     return (
         <div className="invoice-page">
