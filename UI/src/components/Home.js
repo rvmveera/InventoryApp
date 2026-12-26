@@ -19,9 +19,12 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import { Carousel, Container, Row, Col } from "react-bootstrap";
 import chair from '../images/chair.jpg'
 import sofa from  '../images/sofa.jpg'
-import processor from '../images/processor.jpg'
+
 import table from '../images/table.jpg'
 import 'bootstrap/dist/css/bootstrap.min.css';
+import ShowProduct from "./showProducts";
+
+
 
 function Home() {
   const [inventoryOpen, setInventoryOpen] = useState(false);
@@ -47,6 +50,19 @@ const [showAddInventoryPrice, setShowAddInventoryPrice] = useState(false);
 const [showViewInventory, setShowViewInventory] = useState(false);
 
 const [showReturnInvoice, setShowReturnInvoice] = useState(false);
+
+const [showProduct, setShowProduct] = useState(false);
+
+
+const [cart, setCart] = useState([]);
+const [showCart, setShowCart] = useState(false);
+
+
+
+const cartCount = cart.reduce(
+    (total, item) => total + item.quantity,
+    0
+);
 
   /* Restore login */
   useEffect(() => {
@@ -93,74 +109,183 @@ setShowViewEditInvoice(false);
  return (
   <>
     {/* ================= TOP NAVBAR ================= */}
-    <nav className="navbar">
-      <div className="nav-left">
+    
+
+{/* ================= TOP NAVBAR ================= */}
+
+<nav className="navbar">
+
+    {/* LEFT: LOGO AND COMPANY NAME */}
+    <div className="nav-left">
+
         <img
-          src={logo}
-          alt="Logo"
-          className="nav-logo"
-          onClick={() => window.location.reload()}
+            src={logo}
+            alt="Logo"
+            className="nav-logo"
+            onClick={() => setShowProduct(false)}
         />
+
         <div className="company-info">
-          <h2>Veera Enterprises</h2>
-          <p>Quality Furniture</p>
+            <h2>Veera Enterprises</h2>
+            <p>Quality Furniture</p>
         </div>
-      </div>
 
-      <ul className="nav-links">
-        <li><a href="#">Home</a></li>
-        <li><a href="#">About Us</a></li>        
-        <li><a href="#">Contact Us</a></li>
-        <li><a href="#">Get a Quote</a></li>
-      </ul>
-
-{/*
-      <div className="nav-contact">
-        <p>📞 +91 98765 43210</p>
-        <p>✉ info@veeraenterprises.com</p>
-      </div>
-*/}
-      {/* Account dropdown */}
-      
-<div className="nav-top-right">
-  <div className={`dropdown-parent ${accountOpen ? "open" : ""}`}>
-    <button
-      type="button"
-      className="nav-link"
-      onClick={() => setAccountOpen(!accountOpen)}
-    >
-      {isLoggedIn ? `Welcome, ${username} ▾` : "Account ▾"}
-    </button>
-    <div className="dropdown">
-      {!isLoggedIn ? (
-        <div className="dropdown-list">
-          <span className="dropdown-item" onClick={() => {
-            setModal("login");
-            setAccountOpen(false);
-             } }>Login</span>
-          <span className="dropdown-item" onClick={() => 
-      {
-        setModal("register");
-        setAccountOpen(false);  
-      }
-      }>Register</span>
-        </div>
-      ) : (
-        <div className="dropdown-list">
-          <span className="dropdown-item">Pending Approvals</span>
-          <span className="dropdown-item" onClick={handleLogout}>Logout</span>
-        </div>
-      )}
     </div>
-  </div>
-</div>
 
 
-    </nav>
+    {/* CENTER: NAVIGATION LINKS */}
+    <ul className="nav-links">
+
+        <li>
+            <button
+                type="button"
+                className="nav-link-btn"
+                onClick={() => setShowProduct(false)}
+            >
+                Home
+            </button>
+        </li>
+
+        <li>
+            <a href="#about">About Us</a>
+        </li>
+
+        <li>
+            <a href="#contact">Contact Us</a>
+        </li>
+
+        <li>
+            <a href="#quote">Get a Quote</a>
+        </li>
+
+
+        {/* SHOP NOW WITHOUT LOGIN */}
+        <li>
+            <button
+                type="button"
+                className="nav-shop-btn"
+                onClick={() => {
+                    setShowProduct(true);
+                    setAccountOpen(false);
+                }}
+            >
+                <span>🛍️</span>
+                <span>Shop Now</span>
+            </button>
+        </li>
+
+
+        {/* CART */}
+        <li>
+            <button
+                type="button"
+                className="nav-cart-btn"
+                onClick={() => setShowCart(true)}
+                aria-label={`View cart, ${cartCount} items`}
+            >
+                <span>My Cart</span>
+                <span>🛒</span>
+
+                {cartCount > 0 && (
+                    <span className="nav-cart-count">
+                        {cartCount}
+                    </span>
+                )}
+            </button>
+        </li>
+
+    </ul>
+
+
+    {/* RIGHT: ACCOUNT DROPDOWN */}
+    <div className="nav-top-right">
+
+        <div
+            className={`dropdown-parent ${
+                accountOpen ? "open" : ""
+            }`}
+        >
+
+            <button
+                type="button"
+                className="nav-link"
+                onClick={() => setAccountOpen(!accountOpen)}
+            >
+                {isLoggedIn
+                    ? `Welcome, ${username} ▾`
+                    : "Account ▾"}
+            </button>
+
+
+            <div className="dropdown">
+
+                {!isLoggedIn ? (
+
+                    <div className="dropdown-list">
+
+                        <span
+                            className="dropdown-item"
+                            onClick={() => {
+                                setModal("login");
+                                setAccountOpen(false);
+                            }}
+                        >
+                            Login
+                        </span>
+
+                        <span
+                            className="dropdown-item"
+                            onClick={() => {
+                                setModal("register");
+                                setAccountOpen(false);
+                            }}
+                        >
+                            Register
+                        </span>
+
+                    </div>
+
+                ) : (
+
+                    <div className="dropdown-list">
+
+                        <span className="dropdown-item">
+                            Pending Approvals
+                        </span>
+
+                        <span
+                            className="dropdown-item"
+                            onClick={handleLogout}
+                        >
+                            Logout
+                        </span>
+
+                    </div>
+
+                )}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
 
     {/* ================= SIDEBAR (only when logged in) ================= */}
     
-   
+   {showProduct ? (
+
+    <ShowProduct
+        cart={cart}
+        setCart={setCart}
+        onClose={() => setShowProduct(false)}
+    />
+
+) : (
+
+    <>
+        
 {isLoggedIn && (
   
   <div className="sidebar">
@@ -364,6 +489,12 @@ setShowViewEditInvoice(false);
 
 )}
 
+    </>
+
+)}
+
+
+
     {/* ================= MAIN CONTENT ================= */}
     <div className={`main-content ${!isLoggedIn ? "landing" : ""}`}>
       {isLoggedIn && showVendorForm && <AddVendorForm />}
@@ -397,8 +528,16 @@ setShowViewEditInvoice(false);
         Transform your home and workspace with stylish, durable and comfortable furniture that reflects your taste and lifestyle.
       </p>
       <div className="hero-buttons">
-        <a href="#" className="btn">Explore Products</a>
-        <a href="#" className="btn btn-secondary">Contact Us</a>
+       <button
+    type="button"
+    className="shop-now-btn"
+    onClick={() => setShowProduct(true)}
+>
+    <span className="shop-btn-icon">🛍️</span>
+    <span>Shop Now without login</span>
+    <span className="shop-btn-arrow">➜</span>
+</button>
+       
       </div>
     </div>
 
@@ -541,6 +680,8 @@ setShowViewEditInvoice(false);
           {modal === "register" && (
             <UserRegistration onSuccess={() => setModal(null)} />
           )}
+
+  
         </div>
       </div>
     )}

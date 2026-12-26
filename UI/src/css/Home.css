@@ -389,3 +389,200 @@ footer a:hover { text-decoration: underline; }
 .modal-backdrop {
   background-color: rgba(0,0,0,0.6) !important;
 }
+
+
+.shop-now-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 15px 32px;
+
+    background: linear-gradient(
+        135deg,
+        #9333ea 0%,
+        #7c3aed 50%,
+        #5b21b6 100%
+    );
+
+    color: #ffffff;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50px;
+
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 6px 20px rgba(124, 58, 237, 0.35),
+        0 0 15px rgba(147, 51, 234, 0.2);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* Shine animation */
+.shop-now-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, 0.4),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+    transition: left 0.6s ease;
+}
+
+.shop-now-btn:hover::before {
+    left: 150%;
+}
+
+/* Hover effect */
+.shop-now-btn:hover {
+    transform: translateY(-4px) scale(1.04);
+
+    box-shadow:
+        0 10px 30px rgba(124, 58, 237, 0.5),
+        0 0 25px rgba(147, 51, 234, 0.35);
+}
+
+/* Click effect */
+.shop-now-btn:active {
+    transform: scale(0.96);
+}
+
+/* Shopping icon */
+.shop-btn-icon {
+    font-size: 22px;
+}
+
+/* Arrow animation */
+.shop-btn-arrow {
+    font-size: 20px;
+    transition: transform 0.3s ease;
+}
+
+.shop-now-btn:hover .shop-btn-arrow {
+    transform: translateX(6px);
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+    .shop-now-btn {
+        padding: 12px 24px;
+        font-size: 15px;
+        gap: 8px;
+    }
+
+    .shop-btn-icon {
+        font-size: 19px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .shop-now-btn,
+    .shop-now-btn::before,
+    .shop-btn-arrow {
+        transition: none;
+    }
+}
+
+
+.nav-cart-btn {
+    position: relative;
+    background: transparent;
+    border: none;
+    color: blueviolet;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 5px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-cart-count {
+    position: absolute;
+    top: -5px;
+    right: 0;
+    background: #ef4444;
+    color: white;
+    border-radius: 50%;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 4px;
+    font-size: 11px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+/* SHOP NOW BUTTON */
+
+.nav-shop-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 11px 20px;
+
+    background: linear-gradient(
+        135deg,
+        #9333ea,
+        #7c3aed,
+        #5b21b6
+    );
+
+    color: white;
+
+    border: none;
+    border-radius: 25px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.nav-shop-btn:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 7px 20px rgba(124, 58, 237, 0.45);
+}
+
+.nav-shop-btn:active {
+    transform: scale(0.97);
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+    .nav-shop-btn {
+        padding: 9px 14px;
+        font-size: 12px;
+    }
+}
