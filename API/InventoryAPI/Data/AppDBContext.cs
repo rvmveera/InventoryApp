@@ -27,9 +27,12 @@ namespace InventoryAPI.Data
         public DbSet<InventoryMaster> InventoryMaster { get; set; }
         public DbSet<tblEstimateHeader> EstimateHeaders { get; set; }
         public DbSet<tblEstimateDetails> EstimateDetails { get; set; }
+        public DbSet<ConsigneeDetails> ConsigneeDetails { get; set; }
+
         protected override void OnModelCreating(ModelBuilder b)
         {
-            
+            b.Entity<ConsigneeDetails>().ToTable("tblConsigneeDetails");
+
             b.Entity<tblEstimateHeader>()
         .ToTable("tblEstimateHeader");   // ✅ map to actual table
 

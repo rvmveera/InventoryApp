@@ -169,7 +169,7 @@ namespace InventoryAPI.Controllers
                 });
             }
         }
-        
+
 
         [HttpPost("CreateInvoice")]
         public async Task<IActionResult> CreateInvoice([FromBody] InvoiceDto invoiceDto)
@@ -177,26 +177,36 @@ namespace InventoryAPI.Controllers
             if (invoiceDto == null || invoiceDto.Details == null || !invoiceDto.Details.Any())
                 return BadRequest("Invalid invoice data.");
             using var transaction = await _context.Database.BeginTransactionAsync();
+            InvoiceHeader lastInvoice = null;
+            string invSuffix = "";
 
             try
             {
+                string nextInvoiceNumber = "";
+                bool gstFlag = invoiceDto.Details.Any(x => x.Gst > 0);
 
-                // Generate next invoice number
-                var lastInvoice = await _context.InvoiceHeaders
-                    .OrderByDescending(h => h.Id)
+                invSuffix = gstFlag ? "VEINVG" : "VEINV";
+
+                lastInvoice = await _context.InvoiceHeaders
+                    .Where(x => x.InvoiceNumber.ToUpper().StartsWith(invSuffix))
+                    .Where(x => gstFlag || !x.InvoiceNumber.ToUpper().StartsWith("VEINVG"))
+                    .OrderByDescending(x => x.Id)
                     .FirstOrDefaultAsync();
 
-                string nextInvoiceNumber;
+
                 if (lastInvoice == null || string.IsNullOrEmpty(lastInvoice.InvoiceNumber))
                 {
-                    nextInvoiceNumber = "INV001";
+                    nextInvoiceNumber = invSuffix + "001";
                 }
                 else
                 {
                     // Extract numeric part
-                    var numericPart = int.Parse(lastInvoice.InvoiceNumber.Substring(3));
-                    nextInvoiceNumber = $"INV{(numericPart + 1).ToString("D3")}";
+
+                    var numericPart = (gstFlag) ? int.Parse(lastInvoice.InvoiceNumber.Substring(6)) :
+                        int.Parse(lastInvoice.InvoiceNumber.Substring(5));
+                    nextInvoiceNumber = invSuffix + (numericPart + 1).ToString("D3");
                 }
+                
                 // Save header
                 var header = new InvoiceHeader
                 {
@@ -223,15 +233,22 @@ namespace InventoryAPI.Controllers
                         HsnNumber = detailDto.HsnNumber,
                         Quantity = detailDto.Quantity,
                         Unit = detailDto.Unit,
-                        PricePerUnit = detailDto.PricePerUnit,
+                        //PricePerUnit = detailDto.PricePerUnit,
                         Gst = detailDto.Gst,
                         cgstPercent = detailDto.Gst / 2,
                         sgstPercent = detailDto.Gst / 2,
+
+                        PricePerUnit = detailDto.PricePerUnit,
+
                         Discount = detailDto.Discount,
                         NetAmount = detailDto.NetAmount,
                         taxAmount = detailDto.TaxAmount
                     };
+                    
+                    
                     _context.InvoiceDetails.Add(detail);
+
+                    // if gst 
 
                     // Update inventory quantity
                     var inventory = await _context.InventoryMaster
@@ -266,16 +283,17 @@ namespace InventoryAPI.Controllers
             }
         }
 
-
-
-
         [HttpPost("GetInvoiceReport")]
         public async Task<IActionResult> GetInvoiceReport([FromBody] InvoiceReportRequest request)
         {
             string reportPath = "";
             try
             {
-                reportPath = Path.Combine(AppContext.BaseDirectory, "Reports", "RptInvoice.rdlc");
+                if (request.gstFlag == 1)
+                    reportPath = Path.Combine(AppContext.BaseDirectory, "Reports", "RptInvoice.rdlc");
+                else
+                    reportPath = Path.Combine(AppContext.BaseDirectory, "Reports", "RptInvoiceNogst.rdlc");
+
 
                 LocalReport report = new LocalReport();
                 report.LoadReportDefinition(System.IO.File.OpenRead(reportPath));
@@ -328,6 +346,7 @@ namespace InventoryAPI.Controllers
                 var parameters = new[]
                 {
         new ReportParameter("InvoiceFor", header.BuyerName ?? string.Empty),
+        new ReportParameter("CustAddress", header.BuyerAddress ?? string.Empty),
         new ReportParameter("InvoiceDate", header.InvoiceDate.ToString("dd-MMM-yyyy")),
         new ReportParameter("InvoiceNumber", header.InvoiceNumber ?? string.Empty),
         new ReportParameter("InvoiceTotalAmount", header.InvoiceTotal.ToString("N2")),
@@ -366,10 +385,10 @@ namespace InventoryAPI.Controllers
             {
                 // 🔹 Fetch header
                 var header = await _context.InvoiceHeaders
-                    .FirstOrDefaultAsync(h => h.InvoiceNumber == request.InvoiceNumber && 
+                    .FirstOrDefaultAsync(h => h.InvoiceNumber == request.InvoiceNumber &&
                     h.Status != "R");
 
-              
+
                 if (header == null)
                     return NotFound(new { message = $"Invoice {request.InvoiceNumber} not found." });
 
@@ -452,7 +471,7 @@ namespace InventoryAPI.Controllers
 
                 // 🔹 Fetch details
                 var details = await _context.InvoiceDetails
-                    .Where(d => d.InvoiceNumber == request.InvoiceNumber)
+                    .Where(d => d.InvoiceNumber.ToUpper() == request.InvoiceNumber.ToUpper())
                     .ToListAsync();
 
                 if (!details.Any())
@@ -490,7 +509,31 @@ namespace InventoryAPI.Controllers
             }
         }
 
+        [HttpPost("GetAllInvoices")]
+        public async Task<IActionResult> GetAllInvoicesAsync()
+        {
+            try
+            {
+                var _invoices =  _context.InvoiceHeaders
+                    .Where(x => x.Status == "A")
+                    .OrderByDescending(x => x.InvoiceNumber)
+                    .Select(x => new InvoiceListDto
+                    {
+                        InvoiceId = x.Id,
+                        InvoiceNumber = x.InvoiceNumber,
+                        BuyerName = x.BuyerName,
+                        InvoiceDate = x.InvoiceDate,
+                        InvoiceTotal = x.InvoiceTotal
+                    })
+                    .ToList();
 
+                return Ok(_invoices);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = "Error fetching invoice details", error = ex.Message });
+            }
+        }
     }
 }
 
