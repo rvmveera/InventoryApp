@@ -23,7 +23,7 @@ import sofa from  '../images/sofa.jpg'
 import table from '../images/table.jpg'
 import 'bootstrap/dist/css/bootstrap.min.css';
 import ShowProduct from "./showProducts";
-
+import Cart from "./cart";
 
 
 function Home() {
@@ -53,6 +53,7 @@ const [showReturnInvoice, setShowReturnInvoice] = useState(false);
 
 const [showProduct, setShowProduct] = useState(false);
 
+const [cartItems, setCartItems] = useState([]);
 
 const [cart, setCart] = useState([]);
 const [showCart, setShowCart] = useState(false);
@@ -274,7 +275,21 @@ setShowViewEditInvoice(false);
 
     {/* ================= SIDEBAR (only when logged in) ================= */}
     
-   {showProduct ? (
+{!isLoggedIn && showCart && (
+    <Cart
+        items={cart}
+        setItems={setCart}
+        navigate={(path) => {
+            if (path === "#/shop") {
+                setShowCart(false);
+            }
+        }}
+        onClose={() => setShowCart(false)}
+    />
+)}
+
+
+   {!isLoggedIn && showProduct ? (
 
     <ShowProduct
         cart={cart}
@@ -490,6 +505,7 @@ setShowViewEditInvoice(false);
 )}
 
     </>
+
 
 )}
 
