@@ -138,13 +138,9 @@ setShowViewEditInvoice(false);
     <ul className="nav-links">
 
         <li>
-            <button
-                type="button"
-                className="nav-link-btn"
-                onClick={() => setShowProduct(false)}
-            >
-                Home
-            </button>
+            
+
+            <a href="#home" onClick={() => setShowProduct(false)}>Home</a>
         </li>
 
         <li>

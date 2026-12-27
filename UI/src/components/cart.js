@@ -46,10 +46,11 @@ export default function Cart({
                 1
             ),
 
-            imageUrl:
-                item.imageUrl ??
-                item.productImage ??
-                ""
+           imageUrl:
+    item.imageUrl ||
+    (item.productImage
+        ? `data:image/jpeg;base64,${item.productImage}`
+        : "")
         }))
         : [];
 
