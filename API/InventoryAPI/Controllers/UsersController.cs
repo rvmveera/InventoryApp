@@ -111,12 +111,109 @@ namespace InventoryAPI.Controllers
                 //user.ResumePath,
                 user.GST,
                 AadhaarMasked = maskedAadhaar,
-                
+
             };
 
             return Ok(response);
         }
 
+
+        [HttpPost("SaveWAEnquiry")]
+        public async Task<IActionResult> SaveWAEnquiry(
+    [FromBody] WAEnquiryRequestDto request)
+        {
+            // Validate request
+            if (request == null ||
+                string.IsNullOrWhiteSpace(request.Name) ||
+                string.IsNullOrWhiteSpace(request.Phone) ||
+                request.Items == null ||
+                !request.Items.Any())
+            {
+                return BadRequest(new
+                {
+                    success = false,
+                    message = "Invalid enquiry details."
+                });
+            }
+
+            if (request.Items.Any(x =>
+                x.InventoryId <= 0 ||
+                x.Count <= 0 ||
+                x.Price < 0))
+            {
+                return BadRequest(new
+                {
+                    success = false,
+                    message = "Invalid product details."
+                });
+            }
+
+            await using var transaction =
+                await _db.Database.BeginTransactionAsync();
+
+            try
+            {
+                DateTime createdDate = DateTime.Now;
+
+                // Calculate total amount
+                decimal totalAmount = request.Items.Sum(x =>
+                     x.Price);
+
+                // Step 1: Save enquiry header
+                var header = new tblWAEnquiryHeader
+                {
+                    name = request.Name.Trim(),
+                    phone = request.Phone.Trim(),
+                    totalAmount = totalAmount,
+                    status = "A",
+                    createdDate = createdDate
+                };
+
+                _db.tblWAEnquiryHeader.Add(header);
+
+                await _db.SaveChangesAsync();
+
+                // Get generated enquiry ID
+                int enquiryId = header.id;
+
+                // Step 2: Save enquiry details
+                var details = request.Items.Select(item =>
+                    new tblWAEnquiryDetails
+                    {
+                        enquiryId = enquiryId,
+                        inventoryId = item.InventoryId,
+                        count = item.Count,
+                        price = item.Price,
+                        createdDate = createdDate
+                    }
+                ).ToList();
+
+                _db.tblWAEnquiryDetails.AddRange(details);
+
+                await _db.SaveChangesAsync();
+
+                // Step 3: Commit transaction
+                await transaction.CommitAsync();
+
+                return Ok(new
+                {
+                    success = true,
+                    message = "WhatsApp enquiry saved successfully.",
+                    enquiryId = enquiryId,
+                    totalAmount = totalAmount
+                });
+            }
+            catch (Exception)
+            {
+                await transaction.RollbackAsync();
+
+                return StatusCode(500, new
+                {
+                    success = false,
+                    message = "Unable to save WhatsApp enquiry."
+                });
+            }
+        }
 
     }
 }
