@@ -13,10 +13,10 @@ export default function Cart({
     // CUSTOMER DETAILS
     // ==========================================
 
-    const [name, setName] = useState("");
-    const [phone, setPhone] = useState("");
+    const [customerName, setcustomerName] = useState("");
+    const [customerPhone, setcustomerPhone] = useState("");
     const [error, setError] = useState("");
-
+const API_BASE_URL = process.env.REACT_APP_API_URL;
     // ==========================================
     // NORMALIZE CART ITEMS
     // ==========================================
@@ -152,6 +152,47 @@ export default function Cart({
     // WHATSAPP ENQUIRY
     // ==========================================
 
+
+    const saveWAEnquiry = async () => {
+    try {
+        const payload = {
+            name: customerName.trim(),
+            phone: customerPhone.trim(),
+            items: cartItems.map(item => ({
+                inventoryId: Number(item.inventoryId),
+                count: Number(item.quantity),
+                price: Number(item.price)
+            }))
+        };
+
+        const response = await fetch(
+            `${API_BASE_URL}/Users/SaveWAEnquiry`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(payload)
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || result.success === false) {
+            throw new Error(
+                result.message || "Failed to save enquiry"
+            );
+        }
+
+        return result;
+    }
+    catch (error) {
+        console.error("Error saving WhatsApp enquiry:", error);
+        alert(error.message);
+        return null;
+    }
+};
+
     const send = () => {
 
         setError("");
@@ -162,10 +203,13 @@ export default function Cart({
         }
 
         try {
+            
+            // Call api to store the enquiries
+            saveWAEnquiry();
 
             const message = enquiryText(
                 cartItems,
-                name.trim()
+                customerName.trim()
             );
 
             const url = whatsappLink(message);
@@ -528,23 +572,24 @@ export default function Cart({
 
                                 <label htmlFor="ve-customer-name">
                                     Full Name
-                                    <span> (Optional)</span>
+                                  
                                 </label>
 
                                 <input
                                     id="ve-customer-name"
                                     type="text"
                                     placeholder="Enter your name"
-                                    value={name}
+                                    value={customerName}
                                     maxLength={150}
+                                    required
                                     onChange={(e) =>
-                                        setName(e.target.value)
+                                        setcustomerName(e.target.value)
                                     }
                                 />
 
                                 <label htmlFor="ve-customer-phone">
                                     Mobile Number
-                                    <span> (Optional)</span>
+                                   
                                 </label>
 
                                 <input
@@ -552,10 +597,11 @@ export default function Cart({
                                     type="tel"
                                     inputMode="tel"
                                     placeholder="Enter your mobile number"
-                                    value={phone}
+                                    value={customerPhone}
                                     maxLength={15}
+                                    required
                                     onChange={(e) =>
-                                        setPhone(e.target.value)
+                                        setcustomerPhone(e.target.value)
                                     }
                                 />
 
