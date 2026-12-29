@@ -575,10 +575,11 @@ setShowViewEditInvoice(false);
             </div>
             <div className="footer">
               <div>
-                <h3>Company</h3>
-                <p>123, Main Road, Coimbatore - 641 001, Tamil Nadu, India</p>
-                <p>📞 +91 98765 43210</p>
-                <p>✉ info@veeraenterprises.com</p>
+                <h3>Veera Enterprises</h3>
+                <p>
+02/02M STV Kumaran Complex, Thammampatti Main Road, Malliakarai , Attur, Salem - 636107</p>
+                <p>📞 +91 97510 07779</p>
+                
                 <p>🕒 Mon-Sat 9:00 AM - 8:00 PM, Sun 10:00 AM - 2:00 PM</p>
               </div>
               <div>
