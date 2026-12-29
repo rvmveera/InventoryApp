@@ -91,6 +91,7 @@ html, body {
   padding: 8px 14px;
   border-radius: 6px;
   transition: all 0.3s ease;
+  
 }
 
 .nav-top-right .nav-link:hover {
@@ -584,5 +585,106 @@ footer a:hover { text-decoration: underline; }
     .nav-shop-btn {
         padding: 9px 14px;
         font-size: 12px;
+    }
+}
+
+/* ==================================
+   UNIFORM HORIZONTAL NAVIGATION
+================================== */
+
+.nav-menu-group {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 12px;
+    margin-left: auto;
+    padding: 0;
+
+    flex-wrap: nowrap;
+}
+
+/* ALL NAVIGATION ITEMS */
+
+.nav-menu-group .nav-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    color: #4c1d95;
+    background: transparent;
+    border: none;
+
+    padding: 8px 10px;
+    margin: 0;
+
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+
+    border-radius: 6px;
+
+    transition: all 0.2s ease;
+}
+
+/* HOVER EFFECT */
+
+.nav-menu-group a.nav-item:hover,
+.nav-menu-group button.nav-item:hover {
+    background: #f3e8ff;
+    color: #7c3aed;
+}
+
+/* WELCOME TEXT */
+
+.nav-menu-group .nav-welcome {
+    cursor: default;
+}
+
+/* CART */
+
+.nav-menu-group .nav-cart-btn {
+    position: relative;
+}
+
+/* CART COUNTER */
+
+.nav-menu-group .nav-cart-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+
+    background: #dc2626;
+    color: white;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    min-width: 18px;
+    height: 18px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+    .nav-menu-group {
+        gap: 5px;
+    }
+
+    .nav-menu-group .nav-item {
+        font-size: 13px;
+        padding: 6px 5px;
     }
 }

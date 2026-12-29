@@ -135,137 +135,72 @@ setShowViewEditInvoice(false);
 
 
     {/* CENTER: NAVIGATION LINKS */}
-    <ul className="nav-links">
+  <div className="nav-menu-group">
 
-        <li>
-            
+    {/* HOME */}
+    <a
+        href="#home"
+        className="nav-item"
+        onClick={() => {
+            setShowProduct(false);
+            setShowCart(false);
+        }}
+    >
+        Home
+    </a>
 
-            <a href="#home" onClick={() => setShowProduct(false)}>Home</a>
-        </li>
+    {/* CART */}
+    <button
+        type="button"
+        className="nav-item nav-cart-btn"
+        onClick={() => setShowCart(true)}
+        aria-label={`View cart, ${cartCount} items`}
+    >
+        My Cart 🛒
 
-        <li>
-            <a href="#about">About Us</a>
-        </li>
+        {cartCount > 0 && (
+            <span className="nav-cart-count">
+                {cartCount}
+            </span>
+        )}
+    </button>
 
-        <li>
-            <a href="#contact">Contact Us</a>
-        </li>
-
-        <li>
-            <a href="#quote">Get a Quote</a>
-        </li>
-
-
-        {/* SHOP NOW WITHOUT LOGIN */}
-        <li>
+    {/* ACCOUNT */}
+    {!isLoggedIn ? (
+        <>
             <button
                 type="button"
-                className="nav-shop-btn"
-                onClick={() => {
-                    setShowProduct(true);
-                    setAccountOpen(false);
-                }}
+                className="nav-item"
+                onClick={() => setModal("login")}
             >
-                <span>🛍️</span>
-                <span>Shop Now</span>
+                Login
             </button>
-        </li>
-
-
-        {/* CART */}
-        <li>
-            <button
-                type="button"
-                className="nav-cart-btn"
-                onClick={() => setShowCart(true)}
-                aria-label={`View cart, ${cartCount} items`}
-            >
-                <span>My Cart</span>
-                <span>🛒</span>
-
-                {cartCount > 0 && (
-                    <span className="nav-cart-count">
-                        {cartCount}
-                    </span>
-                )}
-            </button>
-        </li>
-
-    </ul>
-
-
-    {/* RIGHT: ACCOUNT DROPDOWN */}
-    <div className="nav-top-right">
-
-        <div
-            className={`dropdown-parent ${
-                accountOpen ? "open" : ""
-            }`}
-        >
 
             <button
                 type="button"
-                className="nav-link"
-                onClick={() => setAccountOpen(!accountOpen)}
+                className="nav-item"
+                onClick={() => setModal("register")}
             >
-                {isLoggedIn
-                    ? `Welcome, ${username} ▾`
-                    : "Account ▾"}
+                Register
             </button>
+        </>
+    ) : (
+        <>
+            <span className="nav-item nav-welcome">
+                Welcome, {username}
+            </span>
 
+            <button
+                type="button"
+                className="nav-item"
+                onClick={handleLogout}
+            >
+                Logout
+            </button>
+        </>
+    )}
 
-            <div className="dropdown">
-
-                {!isLoggedIn ? (
-
-                    <div className="dropdown-list">
-
-                        <span
-                            className="dropdown-item"
-                            onClick={() => {
-                                setModal("login");
-                                setAccountOpen(false);
-                            }}
-                        >
-                            Login
-                        </span>
-
-                        <span
-                            className="dropdown-item"
-                            onClick={() => {
-                                setModal("register");
-                                setAccountOpen(false);
-                            }}
-                        >
-                            Register
-                        </span>
-
-                    </div>
-
-                ) : (
-
-                    <div className="dropdown-list">
-
-                        <span className="dropdown-item">
-                            Pending Approvals
-                        </span>
-
-                        <span
-                            className="dropdown-item"
-                            onClick={handleLogout}
-                        >
-                            Logout
-                        </span>
-
-                    </div>
-
-                )}
-
-            </div>
-
-        </div>
-
-    </div>
+</div>
 
 </nav>
 

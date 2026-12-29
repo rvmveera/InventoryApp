@@ -213,12 +213,19 @@ const ShowProduct = ({ onClose, cart, setCart }) => {
                                         </div>
 
                                         <button
-                                            type="button"
-                                            className="show-product-add-cart-btn"
-                                            onClick={() => addToCart(item)}
-                                        >
-                                            🛒 Add to Cart
-                                        </button>
+    type="button"
+    className="show-product-add-cart-btn"
+    onClick={() => addToCart(item)}
+>
+    {cart.some(
+        cartItem => cartItem.inventoryId === item.inventoryId
+    )
+        ? "✓ Added, add more?"
+        : "🛒 Add to Cart"}
+</button>
+
+
+
                                     </div>
                                 </div>
                             );
