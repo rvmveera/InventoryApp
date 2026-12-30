@@ -363,6 +363,7 @@ function Invoice({ invoiceNumber: editInvoiceNumber, onBack }) {
 
       <h3>Details</h3>
 
+      <div className="table-scroll">
       <table className="details-grid">
         <thead>
           <tr>
@@ -476,6 +477,7 @@ function Invoice({ invoiceNumber: editInvoiceNumber, onBack }) {
           ))}
         </tbody>
       </table>
+      </div>
 
       <button className="add-btn" onClick={addRow}>
         + Add Row

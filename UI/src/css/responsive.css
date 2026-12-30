@@ -34,7 +34,7 @@ select,textarea,.form-control{
 textarea{min-height:96px;resize:vertical}
 input:focus,select:focus,textarea:focus{border-color:var(--ve-primary);box-shadow:0 0 0 3px var(--ve-tint)}
 input[type="checkbox"],input[type="radio"]{width:20px;height:20px;accent-color:var(--ve-primary);vertical-align:middle}
-.form-row,.two-col,.details-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-row,.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .form-row>* ,.two-col>*{min-width:0}
 .error{color:var(--ve-red);font-size:13px;margin-top:4px}
 
@@ -114,7 +114,7 @@ tbody tr:hover{background:var(--ve-tint2)}
 }
 /* ================= Mobile <768 ================= */
 @media (max-width:767px){
-  .form-row,.two-col,.details-grid{grid-template-columns:1fr;gap:4px}
+  .form-row,.two-col{grid-template-columns:1fr;gap:4px}
   .cards,.show-product-grid,.grid-container{grid-template-columns:1fr}
   table,.styled-table,.main-table{min-width:620px}
   .action-buttons,.submit-container{flex-direction:column}
@@ -130,3 +130,74 @@ tbody tr:hover{background:var(--ve-tint2)}
   .cards,.show-product-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ============================================================
+   FIX 2026-12-30: Invoice / Estimate Details table merged
+   Root cause: .details-grid (a <table>) was in the form grid
+   rule above, so headers squeezed left and inputs went right.
+   It is now a real table again with fixed column widths and a
+   horizontal-scroll wrapper. Colours unchanged (his palette).
+============================================================ */
+:root{--nav-height:80px;--sidebar-width:240px}
+@media (min-width:768px) and (max-width:1024px){:root{--nav-height:72px;--sidebar-width:204px}}
+@media (max-width:767px){:root{--nav-height:68px}}
+/* Header never covers page title */
+body .main-content{margin-top:var(--nav-height);padding-top:28px;min-width:0}
+@media (min-width:768px){body .main-content{margin-left:var(--sidebar-width)}}
+@media (max-width:767px){body .main-content{margin-left:0;padding-top:20px}
+  /* mobile: sidebar strip sits below header, content after it */
+  body .sidebar + .main-content,body .main-content:not(.landing){margin-top:0}}
+.estimate-container h2,.invoice-container h2,.return-invoice-container h2{margin:4px 0 20px;color:var(--ve-deep)}
+.estimate-container .form-row{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.invoice-container .form-group{max-width:640px}
+.invoice-container{max-width:1200px}
+
+/* Scroll wrapper: table scrolls sideways, page never breaks */
+.table-scroll,.table-wrapper{width:100%;max-width:100%;overflow-x:auto;overflow-y:auto;
+  max-height:72vh;-webkit-overflow-scrolling:touch;border:1px solid var(--ve-border);
+  border-radius:var(--ve-radius);background:var(--ve-white)}
+table.details-grid{display:table;width:100%;border-collapse:collapse;table-layout:fixed;
+  margin:0;font-size:14px;background:var(--ve-white)}
+.estimate-container table.details-grid{min-width:1010px}
+.invoice-container table.details-grid{min-width:1160px}
+table.details-grid thead{display:table-header-group}
+table.details-grid tbody{display:table-row-group}
+table.details-grid tr{display:table-row}
+table.details-grid th,table.details-grid td{display:table-cell;border:1px solid var(--ve-tint2);
+  padding:10px;vertical-align:middle;text-align:left;overflow:hidden}
+table.details-grid th{background:var(--ve-primary);color:var(--ve-white);font-weight:700;
+  white-space:normal;line-height:1.3;position:sticky;top:0;z-index:2}
+table.details-grid tbody tr:nth-child(even){background:var(--ve-bg)}
+table.details-grid td input,table.details-grid td select{width:100%;min-width:0;min-height:42px;
+  padding:8px 10px;font-size:14px}
+table.details-grid td>div{width:100%;min-width:0} /* react-select wrapper */
+table.details-grid .remove-btn{width:100%;min-height:42px;padding:8px 10px;white-space:nowrap}
+/* Estimate columns: S.No Product HSN Qty Unit Price Amount Action */
+.estimate-container .details-grid th:nth-child(1),.estimate-container .details-grid td:nth-child(1){width:56px;text-align:center}
+.estimate-container .details-grid th:nth-child(2),.estimate-container .details-grid td:nth-child(2){width:270px}
+.estimate-container .details-grid th:nth-child(3),.estimate-container .details-grid td:nth-child(3){width:120px}
+.estimate-container .details-grid th:nth-child(4),.estimate-container .details-grid td:nth-child(4){width:105px}
+.estimate-container .details-grid th:nth-child(5),.estimate-container .details-grid td:nth-child(5){width:90px}
+.estimate-container .details-grid th:nth-child(6),.estimate-container .details-grid td:nth-child(6){width:130px}
+.estimate-container .details-grid th:nth-child(7),.estimate-container .details-grid td:nth-child(7){width:130px}
+.estimate-container .details-grid th:nth-child(8),.estimate-container .details-grid td:nth-child(8){width:109px}
+/* Invoice columns: S.No Product HSN AvailQty ReqQty Unit MRP GST Amount Action */
+.invoice-container .details-grid th:nth-child(1),.invoice-container .details-grid td:nth-child(1){width:56px;text-align:center}
+.invoice-container .details-grid th:nth-child(2),.invoice-container .details-grid td:nth-child(2){width:250px}
+.invoice-container .details-grid th:nth-child(3),.invoice-container .details-grid td:nth-child(3){width:115px}
+.invoice-container .details-grid th:nth-child(4),.invoice-container .details-grid td:nth-child(4){width:105px}
+.invoice-container .details-grid th:nth-child(5),.invoice-container .details-grid td:nth-child(5){width:105px}
+.invoice-container .details-grid th:nth-child(6),.invoice-container .details-grid td:nth-child(6){width:80px}
+.invoice-container .details-grid th:nth-child(7),.invoice-container .details-grid td:nth-child(7){width:130px}
+.invoice-container .details-grid th:nth-child(8),.invoice-container .details-grid td:nth-child(8){width:80px}
+.invoice-container .details-grid th:nth-child(9),.invoice-container .details-grid td:nth-child(9){width:130px}
+.invoice-container .details-grid th:nth-child(10),.invoice-container .details-grid td:nth-child(10){width:109px}
+/* Return / view invoice tables */
+.return-invoice-container .styled-table{min-width:840px}
+.return-invoice-container .invoice-result{overflow-x:auto}
+.invoice-page .MuiTableContainer-root{overflow-x:auto;max-width:100%}
+@media (max-width:767px){
+  .estimate-container table.details-grid{min-width:1010px}
+  .invoice-container table.details-grid{min-width:1160px}
+  table.details-grid td input{font-size:16px}
+}
