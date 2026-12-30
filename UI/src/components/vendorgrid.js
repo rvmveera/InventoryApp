@@ -25,6 +25,7 @@ function VendorGrid({ refreshTrigger }) {
   const [goodsOptions, setGoodsOptions] = useState([]);
   const [selectedGoodsTypes, setSelectedGoodsTypes] = useState([]);
   const [comments, setComments] = useState("");
+  const [searchText, setSearchText] = useState("");
 
 const API_BASE_URL = process.env.REACT_APP_API_URL;
 
@@ -155,6 +156,15 @@ const handleAddGroupType = async () => {
 
   
 
+const filteredVendors = useMemo(() => {
+  const q = searchText.trim().toLowerCase();
+  if (!q) return vendors;
+  return vendors.filter((v) =>
+    [v.vendorName, v.address1, v.contactNo1, v.contactNo2]
+      .filter(Boolean).join(" ").toLowerCase().includes(q)
+  );
+}, [vendors, searchText]);
+
 const columns = useMemo(
   () => [
     {
@@ -234,188 +244,91 @@ if (loading) return <p>Loading vendors...</p>;
 
   return (
     <div className="vendor-grid">
-      <h2>Vendor List</h2>
-      <table>
-        <tr>
-          <td valign="top" width="50%">
+      <div className="vendor-page-head">
+        <div>
+          <h2>Vendor List</h2>
+          <p className="vendor-page-sub">Search a vendor, then tap the info icon to view details and add goods types.</p>
+        </div>
+        <span className="vendor-count">{vendors.length} vendor{vendors.length === 1 ? "" : "s"}</span>
+      </div>
+
+      <section className="vendor-search-card" aria-label="Search vendors">
+        <label htmlFor="vendor-search">Search Vendor</label>
+        <div className="vendor-search-row">
+          <input id="vendor-search" type="search" value={searchText}
+            onChange={(e) => setSearchText(e.target.value)}
+            placeholder="Type vendor name, address or contact number..." />
+          {searchText && (
+            <button type="button" className="vendor-clear-btn" onClick={() => setSearchText("")}>Clear</button>
+          )}
+        </div>
+        <p className="vendor-search-result">
+          Showing {filteredVendors.length} of {vendors.length} vendor{vendors.length === 1 ? "" : "s"}
+          {searchText ? <> for “{searchText}”</> : null}
+        </p>
+      </section>
+
+      <div className="vendor-layout">
+        <section className="vendor-table-card" aria-label="Vendor list">
+          <div className="card-title">Vendors</div>
   <MaterialReactTable
     columns={columns}
-    data={vendors}
-
-    
-    enableGlobalFilter
+    data={filteredVendors}
+    enableTopToolbar={false}
     enableSorting
     enablePagination
     enableColumnResizing
-enableColumnActions={false}
+    enableColumnActions={false}
     layoutMode="grid-no-grow"
-
-    initialState={{
-        showGlobalFilter: true,
-        pagination: {
-            pageIndex: 0,
-            pageSize: 10
-        }
-    }}
-
-    muiTablePaperProps={{
-        elevation: 4,
-        sx: {
-            backgroundColor: "#f8f5ff",
-            borderRadius: "16px",
-            overflow: "hidden",
-        }
-    }}
-
-    muiTableHeadCellProps={{
-        sx: {
-            backgroundColor: "#ede7ff",
-            color: "#5b21b6",
-            fontWeight: 700,
-            fontSize: "14px",
-            borderBottom: "2px solid #d8b4fe",
-        }
-    }}
-
-    muiTableBodyRowProps={({ row }) => ({
-        sx: {
-            backgroundColor:
-                row.index % 2 === 0
-                    ? "#ffffff"
-                    : "#faf7ff",
-
-            "&:hover": {
-                backgroundColor: "#f1ebff",
-            }
-        }
-    })}
-
-    muiTopToolbarProps={{
-        sx: {
-            backgroundColor: "#f6f0ff",
-        }
-    }}
-
-    muiBottomToolbarProps={{
-        sx: {
-            backgroundColor: "#f6f0ff",
-        }
-    }}
-
-    muiSearchTextFieldProps={{
-        placeholder: "Search Vendors...",
-        sx: {
-            backgroundColor: "#ffffff",
-            borderRadius: "10px",
-        }
-    }}
-/>
-          </td>
-
-          <td valign="top">
-            
-<div className="row mt-3">
-
-    <div className="col-md-6">
-
-        {selectedVendor && (
+    initialState={{ pagination: { pageIndex: 0, pageSize: 10 } }}
+    muiTablePaperProps={{ elevation: 0, sx: { backgroundColor: "#ffffff", borderRadius: "12px", overflow: "hidden", boxShadow: "none" } }}
+    muiTableHeadCellProps={{ sx: { backgroundColor: "#6A0DAD", color: "#ffffff", fontWeight: 700, fontSize: "14px", whiteSpace: "nowrap" } }}
+    muiTableBodyRowProps={({ row }) => ({ sx: { backgroundColor: row.index % 2 === 0 ? "#ffffff" : "#f8f9fa", "&:hover": { backgroundColor: "#EEDBFF" } } })}
+    muiBottomToolbarProps={{ sx: { backgroundColor: "#ffffff", borderTop: "1px solid #EEDBFF" } }}
+  />
+        </section>
+        <aside className="vendor-side">
+          {selectedVendor ? (
             <div className="vendor-details-card">
-
-                <div className="card-title">
-                    Vendor Details
-                </div>
-
-                <div className="detail-row">
-                    <span>Name</span>
-                    <strong>{selectedVendor.vendorName}</strong>
-                </div>
-
-                <div className="detail-row">
-                    <span>Address 1</span>
-                    <strong>{selectedVendor.address1}</strong>
-                </div>
-
-                <div className="detail-row">
-                    <span>Address 2</span>
-                    <strong>{selectedVendor.address2}</strong>
-                </div>
-
-                <div className="detail-row">
-                    <span>Address 3</span>
-                    <strong>{selectedVendor.address3}</strong>
-                </div>
-
-                <div className="detail-row">
-                    <span>GST Number</span>
-                    <strong>{selectedVendor.gstNumber}</strong>
-                </div>
-
-                <div className="detail-row">
-                    <span>Contact No 1</span>
-                    <strong>{selectedVendor.contactNo1}</strong>
-                </div>
-
-                <div className="detail-row">
-                    <span>Contact No 2</span>
-                    <strong>{selectedVendor.contactNo2}</strong>
-                </div>
-
-                
+              <div className="card-title">Vendor Details</div>
+              <div className="detail-row"><span>Name</span><strong>{selectedVendor.vendorName || "-"}</strong></div>
+              <div className="detail-row"><span>Address 1</span><strong>{selectedVendor.address1 || "-"}</strong></div>
+              <div className="detail-row"><span>Address 2</span><strong>{selectedVendor.address2 || "-"}</strong></div>
+              <div className="detail-row"><span>Address 3</span><strong>{selectedVendor.address3 || "-"}</strong></div>
+              <div className="detail-row"><span>GST Number</span><strong>{selectedVendor.gstNumber || "-"}</strong></div>
+              <div className="detail-row"><span>Contact No 1</span><strong>{selectedVendor.contactNo1 || "-"}</strong></div>
+              <div className="detail-row"><span>Contact No 2</span><strong>{selectedVendor.contactNo2 || "-"}</strong></div>
             </div>
-        )}
-
-    </div>
-
-    <div className="col-md-6">
-
-        <div className="goods-type-card">
-
-            <div className="card-title">
-                Goods Type
+          ) : (
+            <div className="vendor-details-card vendor-empty-card">
+              <div className="card-title">Vendor Details</div>
+              <p>Select the info icon in the vendor list to see vendor details here.</p>
             </div>
-
-            <Select
-                isMulti
-                options={goodsOptions}
-                value={selectedGoodsTypes}
-                onChange={setSelectedGoodsTypes}
-                placeholder="Select Goods Type..."
-            />
-
-            <textarea
-                className="comment-box"
-                value={comments}
-                onChange={(e) =>
-                    setComments(e.target.value)
-                }
-                placeholder="Enter comments"
-            />
-
-            <button
-                className="add-btn"
-                onClick={handleAddGroupType}
-            >
-                Add Goods Type
-            </button>
-
-            <ul className="goods-list">
-                {groupTypes.map((g, index) => (
-                    <li key={index}>
-                        {g.displayText}
-                    </li>
-                ))}
-            </ul>
-
-        </div>
-
-    </div>
-
-</div>
-
-
-          </td>
-        </tr>
-      </table>
+          )}
+          <div className="goods-type-card">
+            <div className="card-title">Add Goods Type</div>
+            {!selectedVendor && <p className="vendor-helper">First select a vendor using the info icon, then add goods types here.</p>}
+            <div className="form-group">
+              <label htmlFor="vendor-goods-type">Select Goods Type</label>
+              <Select inputId="vendor-goods-type" isMulti options={goodsOptions} value={selectedGoodsTypes}
+                onChange={setSelectedGoodsTypes} placeholder="Select Goods Type..."
+                classNamePrefix="react-select" menuPortalTarget={document.body} />
+            </div>
+            <div className="form-group">
+              <label htmlFor="vendor-goods-comments">Comments</label>
+              <textarea id="vendor-goods-comments" className="comment-box" value={comments}
+                onChange={(e) => setComments(e.target.value)} placeholder="Enter comments" rows={3} />
+            </div>
+            <button type="button" className="add-btn vendor-add-btn" onClick={handleAddGroupType}
+              disabled={!selectedVendor || selectedGoodsTypes.length === 0}>Add Goods Type</button>
+            {groupTypes.length > 0 && (
+              <ul className="goods-list">
+                {groupTypes.map((g, index) => <li key={index}>{g.displayText}</li>)}
+              </ul>
+            )}
+          </div>
+        </aside>
+      </div>
     </div>
   );
 }

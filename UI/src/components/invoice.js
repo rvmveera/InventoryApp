@@ -322,46 +322,33 @@ function Invoice({ invoiceNumber: editInvoiceNumber, onBack }) {
   return (
     <div className="invoice-container">
 
-      <h2>{isEditMode ? "Edit Invoice" : "Create Invoice"}</h2>
-
-      <div className="form-group">
-        <label>Buyer:</label>
-        <input
-          type="text"
-          value={invoiceFor}
-          onChange={(e) => setinvoiceFor(e.target.value)}
-        />
+      <div className="invoice-page-head">
+        <h2>{isEditMode ? "Edit Invoice" : "Create Invoice"}</h2>
       </div>
+      <section className="invoice-top-card" aria-label="Invoice details">
+        <div className="invoice-top-grid">
+          <div className="form-group">
+            <label htmlFor="invoice-buyer">Buyer</label>
+            <input id="invoice-buyer" type="text" value={invoiceFor} placeholder="Enter buyer name"
+              autoComplete="off" onChange={(e) => setinvoiceFor(e.target.value)} />
+          </div>
+          <div className="form-group">
+            <label htmlFor="invoice-number">Invoice Number</label>
+            <input id="invoice-number" type="text" value={invoiceNumber} placeholder="Auto generated" disabled readOnly />
+          </div>
+          <div className="form-group">
+            <label htmlFor="invoice-date">Invoice Date</label>
+            <input id="invoice-date" type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+          </div>
+          <div className="form-group invoice-address-group">
+            <label htmlFor="invoice-buyer-address">Buyer Address</label>
+            <textarea id="invoice-buyer-address" name="buyerAddress" value={buyerAddress} rows={2}
+              placeholder="Enter buyer address" onChange={(e) => setbuyerAddress(e.target.value)} />
+          </div>
+        </div>
+      </section>
 
-      <div className="form-group">
-        <label>Buyer Address:</label>
-        <textarea
-          name="buyerAddress"
-          value={buyerAddress}
-          onChange={(e) => setbuyerAddress(e.target.value)}
-        />
-      </div>
-
-      <div className="form-group">
-        <label>Invoice Number:</label>
-        <input
-          type="text"
-          value={invoiceNumber}
-          disabled
-          readOnly
-        />
-      </div>
-
-      <div className="form-group">
-        <label>Invoice Date:</label>
-        <input
-          type="date"
-          value={date}
-          onChange={(e) => setDate(e.target.value)}
-        />
-      </div>
-
-      <h3>Details</h3>
+      <h3 className="invoice-details-title">Details</h3>
 
       <div className="table-scroll">
       <table className="details-grid">

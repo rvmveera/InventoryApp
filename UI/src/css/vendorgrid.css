@@ -1,112 +1,72 @@
-.vendor-grid {
-    background: #f6f0ff;
-    min-height: 100vh;
-    padding: 15px;
-}
+/* Vendor List — clear separate sections, Veeru's colours only */
+.vendor-grid{width:100%;max-width:1280px;margin:0 auto;padding:clamp(14px,3vw,28px);background:transparent;box-sizing:border-box}
+.vendor-grid *{box-sizing:border-box}
+.vendor-page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.vendor-page-head h2{margin:0 0 6px;color:#4B0082;font-size:clamp(24px,3vw,32px);font-weight:800;line-height:1.2}
+.vendor-page-sub{margin:0;color:#555;font-size:14px;line-height:1.5;max-width:640px}
+.vendor-count{background:#EEDBFF;color:#4B0082;font-weight:700;font-size:13px;padding:8px 16px;border-radius:999px;white-space:nowrap;margin-top:4px}
 
-.vendor-grid h2 {
-    color: #5b21b6;
-    font-weight: 700;
-    margin-bottom: 15px;
-}
+/* Search — its own card, never merged with the table */
+.vendor-search-card{background:#fff;border:1px solid #EEDBFF;border-radius:16px;padding:20px;box-shadow:0 5px 18px rgba(75,0,130,.10);margin-bottom:22px}
+.vendor-search-card label{display:block;font-weight:700;font-size:14px;color:#4B0082;margin-bottom:8px}
+.vendor-search-row{display:flex;gap:12px;align-items:stretch}
+.vendor-search-row input{flex:1;min-width:0;min-height:48px;padding:11px 16px;border:1.5px solid #c471ed;border-radius:10px;font-size:15px;color:#333;background:#fff}
+.vendor-search-row input:focus{border-color:#6A0DAD;box-shadow:0 0 0 3px #EEDBFF;outline:none}
+.vendor-clear-btn{min-height:48px;padding:11px 22px;border:1.5px solid #6A0DAD;border-radius:10px;background:#fff;color:#6A0DAD;font-weight:700;cursor:pointer;white-space:nowrap}
+.vendor-clear-btn:hover{background:#EEDBFF}
+.vendor-search-result{margin:10px 0 0;color:#555;font-size:13px}
 
-.vendor-grid .MuiIconButton-root {
-    border-radius: 8px;
-}
+/* Layout: list left, details right (laptop) */
+.vendor-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);gap:22px;align-items:start}
+.vendor-table-card,.vendor-details-card,.goods-type-card{background:#fff;border:1px solid #EEDBFF;border-radius:16px;padding:20px;box-shadow:0 5px 18px rgba(75,0,130,.10);min-width:0}
+.vendor-side{display:flex;flex-direction:column;gap:22px;min-width:0}
+.vendor-grid .card-title{color:#4B0082;font-size:18px;font-weight:800;margin:0 0 16px;padding-bottom:10px;border-bottom:2px solid #EEDBFF}
+.vendor-table-card .MuiPaper-root{box-shadow:none;border-radius:12px}
+.vendor-table-card .MuiTableContainer-root{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #EEDBFF;border-radius:12px}
+.vendor-table-card .MuiTableCell-root{padding:12px 14px;vertical-align:middle;font-size:14px}
+.vendor-table-card .MuiTableHead-root .MuiTableCell-root{background:#6A0DAD;color:#fff;font-weight:700;white-space:nowrap}
+.vendor-table-card .MuiTableHead-root .MuiTableCell-root *{color:#fff}
+.vendor-table-card .MuiToolbar-root{flex-wrap:wrap;gap:10px;padding:10px 8px;min-height:56px}
+.vendor-grid .MuiIconButton-root{width:38px;height:38px;min-height:38px;padding:0;border-radius:8px}
+.vendor-grid .MuiIconButton-colorPrimary{background:#EEDBFF}
+.vendor-grid .MuiIconButton-colorError{background:#f3e8ff}
+.vendor-grid .MuiIconButton-colorSecondary{background:#f3e8ff}
 
-.vendor-grid .MuiIconButton-colorPrimary {
-    background: #e0e7ff;
-}
+/* Details */
+.vendor-empty-card p,.vendor-helper{margin:0 0 14px;color:#555;line-height:1.55;font-size:14px}
+.vendor-grid .detail-row{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start;margin:0 0 10px;padding:10px 12px;background:#f3e8ff;border-radius:10px}
+.vendor-grid .detail-row span{color:#555;font-size:13px;font-weight:600;line-height:1.4}
+.vendor-grid .detail-row strong{color:#4B0082;font-size:14px;line-height:1.4;overflow-wrap:anywhere;text-align:right}
 
-.vendor-grid .MuiIconButton-colorError {
-    background: #fee2e2;
-}
+/* Goods type form */
+.goods-type-card .form-group{display:flex;flex-direction:column;gap:7px;margin-bottom:16px}
+.goods-type-card label{font-weight:700;font-size:14px;color:#4B0082}
+.vendor-grid .react-select__control{min-height:48px;border:1.5px solid #c471ed;border-radius:10px;box-shadow:none;background:#fff}
+.vendor-grid .react-select__control--is-focused{border-color:#6A0DAD;box-shadow:0 0 0 3px #EEDBFF}
+.vendor-grid .react-select__value-container{padding:2px 12px}
+.vendor-grid .react-select__menu{z-index:9999}
+.vendor-grid .comment-box{width:100%;min-height:80px;margin:0;border:1.5px solid #c471ed;border-radius:10px;padding:11px 14px;resize:vertical;font-size:15px;color:#333}
+.vendor-grid .comment-box:focus{border-color:#6A0DAD;box-shadow:0 0 0 3px #EEDBFF;outline:none}
+.vendor-grid .add-btn{width:100%;min-height:48px;margin:0;background:#6A0DAD;color:#fff;border:none;border-radius:10px;padding:12px 18px;font-weight:700;font-size:15px;cursor:pointer}
+.vendor-grid .add-btn:hover:not(:disabled){background:#4B0082}
+.vendor-grid .add-btn:disabled{opacity:.55;cursor:not-allowed}
+.vendor-grid .goods-list{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.vendor-grid .goods-list li{background:#f3e8ff;color:#4B0082;padding:10px 12px;border-radius:10px;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
 
-.vendor-grid .MuiIconButton-colorSecondary {
-    background: #f3e8ff;
+/* iPad 768–1024: stack, details + goods side by side */
+@media (min-width:768px) and (max-width:1024px){
+  .vendor-layout{grid-template-columns:1fr}
+  .vendor-side{display:grid;grid-template-columns:1fr 1fr;align-items:start}
 }
-
-.vendor-details-card,
-.goods-type-card {
-    background: #faf7ff;
-    border: 1px solid #e9d5ff;
-    border-radius: 14px;
-    padding: 18px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-    min-height: 450px;
-}
-
-.card-title {
-    color: #5b21b6;
-    font-size: 18px;
-    font-weight: 700;
-    margin-bottom: 15px;
-    border-bottom: 2px solid #e9d5ff;
-    padding-bottom: 8px;
-}
-
-.detail-row {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 10px;
-    padding: 8px;
-    background: #f6f0ff;
-    border-radius: 8px;
-}
-
-.detail-row span {
-    color: #6b7280;
-}
-
-.detail-row strong {
-    color: #4c1d95;
-}
-
-.comment-box {
-    width: 100%;
-    margin-top: 12px;
-    border: 1px solid #d8b4fe;
-    border-radius: 8px;
-    padding: 10px;
-}
-
-.goods-list {
-    margin-top: 15px;
-    padding-left: 18px;
-}
-
-.goods-list li {
-    background: #f6f0ff;
-    margin-bottom: 6px;
-    padding: 8px;
-    border-radius: 6px;
-    color: #4c1d95;
-}
-
-.add-btn {
-    margin-top: 10px;
-    background: #7c3aed;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    padding: 8px 16px;
-    cursor: pointer;
-}
-
-.add-btn:hover {
-    background: #6d28d9;
-}
-
-.close-btn {
-    margin-top: 15px;
-    background: #ef4444;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    padding: 8px 16px;
-    cursor: pointer;
-}
-
-.close-btn:hover {
-    background: #dc2626;
+/* Mobile <768: everything one column, full-width touch targets */
+@media (max-width:767px){
+  .vendor-grid{padding:14px}
+  .vendor-search-card,.vendor-table-card,.vendor-details-card,.goods-type-card{padding:16px}
+  .vendor-search-row{flex-direction:column}
+  .vendor-clear-btn{width:100%}
+  .vendor-search-row input,.vendor-grid .comment-box{font-size:16px}
+  .vendor-layout{grid-template-columns:1fr;gap:16px}
+  .vendor-side{gap:16px}
+  .vendor-grid .detail-row{grid-template-columns:112px minmax(0,1fr)}
+  .vendor-page-head{flex-direction:column;gap:10px}
 }
