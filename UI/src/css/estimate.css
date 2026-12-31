@@ -62,10 +62,12 @@
 }
 
 .table-scroll {
-  max-height: 300px; /* adjust as needed */
+  max-height: 72vh;
+  overflow-x: auto;
   overflow-y: auto;
   border: 1px solid #ccc;
 }
+.details-grid { table-layout: fixed; min-width: 1010px; }
 
 /* Base button style */
 .action-buttons button {

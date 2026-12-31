@@ -81,6 +81,7 @@ const API_BASE_URL = process.env.REACT_APP_API_URL;
         {invoiceData && (
           <div className="invoice-result">
             <h3>📄 Invoice Header</h3>
+            <div className="table-wrapper">
             <table className="styled-table">
               <tbody>
                 <tr><td>Invoice Number</td><td>{invoiceData.header.invoiceNumber}</td></tr>
@@ -90,6 +91,7 @@ const API_BASE_URL = process.env.REACT_APP_API_URL;
                 <tr><td>Total</td><td>₹ {invoiceData.header.invoiceTotal}</td></tr>
               </tbody>
             </table>
+            </div>
 
             <h3>📦 Invoice Details</h3>
             <div className="table-wrapper">

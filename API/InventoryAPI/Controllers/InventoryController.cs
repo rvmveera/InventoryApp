@@ -52,6 +52,10 @@ public class InventoryController : ControllerBase
         var query = from im in _context.tblInventoryMaster
                     join gt in _context.tblGoodsTypeGST
                         on im.goodsTypeId equals gt.Id
+
+                    join ip in _context.tblInventoryPrice
+                        on im.id equals ip.inventoryId
+
                     where im.Status == "A"
                     select new InventoryDto
                     {
@@ -61,7 +65,10 @@ public class InventoryController : ControllerBase
                         Goods_ServiceDesc = im.goods_serviceDesc,
                         AvailableQty = im.availableQty ?? 0,
                         GSTPercent = gt.GSTpercent,
-                        hsnSac = im.hsnSac ?? ""
+                        hsnSac = im.hsnSac ?? "",
+                        MRP = Convert.ToDecimal(ip.MRP),
+                        sellingPrice = Convert.ToDecimal(ip.sellingPrice),
+                        productImage = im.productImage
                     };
 
         var result = await query.ToListAsync();
@@ -85,7 +92,7 @@ public class InventoryController : ControllerBase
                         Id = tim.id,
                         GoodsType = tg.GoodsType,
                         GoodsServiceDesc = tim.goods_serviceDesc,
-                        price = tip != null ? tip.price : 0
+                        price = tip != null ? tip.MRP : 0
                     };
 
 
@@ -150,14 +157,14 @@ public class InventoryController : ControllerBase
 
             if (existing != null)
             {
-                existing.price = price; // Update
+                existing.MRP = price; // Update
             }
             else
             {
                 _context.tblInventoryPrice.Add(new tblInventoryPrice
                 {
                     inventoryId = inventoryId,
-                    price = price
+                    MRP = price
                 });
             }
         }
@@ -166,4 +173,143 @@ public class InventoryController : ControllerBase
         return Ok("Data inserted/updated successfully.");
     }
 
+
+    [HttpGet("GetProductInfo/{productId:int}")]
+    public async Task<IActionResult> GetProductInfo(int productId)
+    {
+        try
+        {
+            var product = await (
+    from m in _context.tblInventoryMaster
+    join p in _context.tblInventoryPrice
+        on m.id equals p.inventoryId 
+    where m.id == productId
+    select new
+    {
+        id = m.id,
+        productName = m.goods_serviceDesc,
+        comments = m.comments,
+        productImage = m.productImage,
+        mrp = p.MRP,
+        sellingPrice = p.sellingPrice
+    }
+).FirstOrDefaultAsync();
+
+            if (product == null)
+            {
+                return NotFound(new
+                {
+                    message = "Product not found"
+                });
+            }
+
+            return Ok(product);
+        }
+        catch (Exception)
+        {
+            return StatusCode(500, new
+            {
+                message = "Error fetching product information"
+            });
+        }
+    }
+
+    [HttpPost("UpdateProductInfo")]
+    public async Task<IActionResult> UpdateProductInfo(
+    [FromForm] UpdateProductInfoDTO dto)
+    {
+        await using var transaction =
+            await _context.Database.BeginTransactionAsync();
+
+        try
+        {
+            // 1. Get inventory master record
+            var inventory = await _context.tblInventoryMaster
+                .FirstOrDefaultAsync(x => x.id == dto.Id);
+
+            if (inventory == null)
+            {
+                return NotFound(new
+                {
+                    message = "Inventory product not found"
+                });
+            }
+
+            // 2. Get inventory price record
+            var inventoryPrice = await _context.tblInventoryPrice
+                .FirstOrDefaultAsync(x => x.inventoryId == dto.Id);
+
+            if (inventoryPrice == null)
+            {
+                return NotFound(new
+                {
+                    message = "Inventory price record not found"
+                });
+            }
+
+            // 3. Update inventory comments
+            inventory.comments = dto.Comments;
+
+            // 4. Update product image if uploaded
+            if (dto.ProductImage != null)
+            {
+                var allowedTypes = new[]
+                {
+                "image/jpeg",
+                "image/png"
+            };
+
+                if (!allowedTypes.Contains(dto.ProductImage.ContentType))
+                {
+                    return BadRequest(new
+                    {
+                        message = "Only JPG and PNG images are allowed"
+                    });
+                }
+
+                if (dto.ProductImage.Length == 0 ||
+                    dto.ProductImage.Length > 5 * 1024 * 1024)
+                {
+                    return BadRequest(new
+                    {
+                        message = "Image size must be between 1 byte and 5 MB"
+                    });
+                }
+
+                using var memoryStream = new MemoryStream();
+
+                await dto.ProductImage.CopyToAsync(memoryStream);
+
+                inventory.productImage = memoryStream.ToArray();
+            }
+
+            // 5. Update inventory price
+            if (dto.SellingPrice.HasValue)
+            {
+                inventoryPrice.sellingPrice = dto.SellingPrice.Value;
+            }
+
+            // 6. Save changes to both tables
+            await _context.SaveChangesAsync();
+
+            // 7. Commit transaction
+            await transaction.CommitAsync();
+
+            return Ok(new
+            {
+                message = "Product information updated successfully",
+                productId = dto.Id
+            });
+        }
+        catch (Exception ex)
+        {
+            // 8. Rollback transaction if anything fails
+            await transaction.RollbackAsync();
+
+            return StatusCode(500, new
+            {
+                message = "Error updating product information"
+            });
+        }
+    }
 }

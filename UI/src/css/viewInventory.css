@@ -33,3 +33,52 @@
   font-size: 14px;
   color: #555;
 }
+/* Add / View Product Info Button */
+.product-info-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #ede9fe;
+  color: #5b21b6;
+
+  border: 1px solid #c4b5fd;
+  border-radius: 8px;
+
+  padding: 9px 16px;
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* Hover effect */
+.product-info-btn:hover {
+  background: #7c3aed;
+  color: #ffffff;
+  border-color: #7c3aed;
+  box-shadow: 0 3px 10px rgba(124, 58, 237, 0.2);
+}
+
+/* Click effect */
+.product-info-btn:active {
+  transform: scale(0.98);
+}
+
+/* Keyboard navigation */
+.product-info-btn:focus-visible {
+  outline: 2px solid #7c3aed;
+  outline-offset: 3px;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+  .product-info-btn {
+    font-size: 12px;
+    padding: 10px 12px;
+  }
+}
