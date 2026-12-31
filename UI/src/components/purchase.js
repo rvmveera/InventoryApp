@@ -408,9 +408,14 @@ const getBillAmount = () => {
         </button>
       </div>
     
-      <h2>Purchase Header</h2>
+     <div style={{ display: "flex", alignItems: "center", gap: "15px" }}>
+    <h2 style={{ margin: 0 }}>Purchase Header</h2>
 
-     
+    <span style={{ fontSize: "13px" }}>
+        <span style={{ color: "red", fontWeight: "bold" }}>*</span>
+        {" "}(Mandatory fields)
+    </span>
+</div>
 {/* Vendor Block */}
 
 <fieldset>
@@ -430,9 +435,11 @@ const getBillAmount = () => {
           <table style={{ width: "100%" }}>
             <tbody>
               <tr>
-                <td style={{ width: "40%" }}><label>Select Vendor:</label></td>
+                <td style={{ width: "40%" }}><label>Select Vendor:</label>
+                 <span style={{ color: "red",  fontWeight: "bold" }}> *</span>
+                </td>
                 <td style={{ width: "60%" }}>
-                  <select value={header.vendorId} onChange={handleVendorChange}>
+                  <select value={header.vendorId} onChange={handleVendorChange} required>
                     <option value="">-- Choose Vendor --</option>
                     {vendors.map((vendor) => (
                       <option key={vendor.vendorId} value={vendor.vendorId}>
@@ -440,6 +447,7 @@ const getBillAmount = () => {
                       </option>
                     ))}
                   </select>
+                 
                 </td>
               </tr>
               {selectedVendor && (
@@ -461,9 +469,10 @@ const getBillAmount = () => {
                     <td>{selectedVendor.code}</td>
                   </tr>
                   <tr>
-                <td style={{ width: "40%" }}><label>Invoice No:</label></td>
+                <td style={{ width: "40%" }}><label>Invoice No:</label>
+                <span style={{ color: "red",  fontWeight: "bold" }}> *</span></td>
                 <td><input type="text" value={header.invoiceNo}
-                  onChange={(e) => setHeader({ ...header, invoiceNo: e.target.value })} /></td>
+                  onChange={(e) => setHeader({ ...header, invoiceNo: e.target.value })} required /></td>
               </tr>
                 </>
               )}
@@ -477,34 +486,40 @@ const getBillAmount = () => {
             <tbody>
               
               <tr>
-                <td><label>E-way Bill No:</label></td>
+                <td><label>E-way Bill No:</label>
+                <span style={{ color: "red",  fontWeight: "bold" }}> *</span></td>
                 <td><input type="text" value={header.ewayBillNo}
-                  onChange={(e) => setHeader({ ...header, ewayBillNo: e.target.value })} /></td>
+                  onChange={(e) => setHeader({ ...header, ewayBillNo: e.target.value })} required /></td>
               </tr>
               <tr>
-                <td><label>Invoice Date:</label></td>
+                <td><label>Invoice Date:</label>
+                <span style={{ color: "red",  fontWeight: "bold" }}> *</span></td>
                 <td><input type="date" value={header.invoiceDate}
-                  onChange={(e) => setHeader({ ...header, invoiceDate: e.target.value })} /></td>
+                  onChange={(e) => setHeader({ ...header, invoiceDate: e.target.value })} required/></td>
               </tr>
               <tr>
-                <td><label>Delivery Note:</label></td>
+                <td><label>Delivery Note:</label>
+                <span style={{ color: "red",  fontWeight: "bold" }}> *</span></td>
                 <td><input type="text" value={header.deliveryNote}
-                  onChange={(e) => setHeader({ ...header, deliveryNote: e.target.value })} /></td>
+                  onChange={(e) => setHeader({ ...header, deliveryNote: e.target.value })} required/></td>
               </tr>
               <tr>
-                <td><label>Terms of Payment:</label></td>
+                <td><label>Terms of Payment:</label>
+                <span style={{ color: "red",  fontWeight: "bold" }}> *</span></td>
                 <td><input type="text" value={header.termsOfPayment}
-                  onChange={(e) => setHeader({ ...header, termsOfPayment: e.target.value })} /></td>
+                  onChange={(e) => setHeader({ ...header, termsOfPayment: e.target.value })} required/></td>
               </tr>
               <tr style={{ display: "none" }}>
-                <td><label>Supplier Ref:</label></td>
+                <td><label>Supplier Ref:</label>
+                <span style={{ color: "red",  fontWeight: "bold" }}> *</span></td>
                 <td><input type="text" value={header.supplierRef}
-                  onChange={(e) => setHeader({ ...header, supplierRef: e.target.value })} /></td>
+                  onChange={(e) => setHeader({ ...header, supplierRef: e.target.value })} required/></td>
               </tr>
               <tr style={{ display: "none" }}>
-                <td><label>Other Reference:</label></td>
+                <td><label>Other Reference:</label>
+                <span style={{ color: "red",  fontWeight: "bold" }}> *</span></td>
                 <td><input type="text" value={header.otherReference}
-                  onChange={(e) => setHeader({ ...header, otherReference: e.target.value })} /></td>
+                  onChange={(e) => setHeader({ ...header, otherReference: e.target.value })} required /></td>
               </tr>
             </tbody>
           </table>
@@ -570,9 +585,9 @@ const getBillAmount = () => {
                     <td>1234</td>
                   </tr>
                   <tr style={{ display: "none" }}>
-                <td><label>Buyer Order No:</label></td>
+                <td><label>Buyer Order No:</label><span style={{ color: "red",  fontWeight: "bold" }}> *</span></td>
                 <td><input type="text" value={header.buyerOrderNo} 
-                onChange={(e) => setHeader({ ...header, buyerOrderNo: e.target.value })} /></td>
+                onChange={(e) => setHeader({ ...header, buyerOrderNo: e.target.value })} required /></td>
               </tr>
                 </>
               )}
@@ -586,29 +601,34 @@ const getBillAmount = () => {
             <tbody>
               
               <tr>
-                <td><label>Buyer Order Date:</label></td>
+                <td><label>Buyer Order Date:</label>
+                <span style={{ color: "red",  fontWeight: "bold" }}> *</span></td>
                 <td><input type="date" value={header.buyerOrderDate} 
-               onChange={(e) => setHeader({ ...header, buyerOrderDate: e.target.value })}  /></td>
+               onChange={(e) => setHeader({ ...header, buyerOrderDate: e.target.value })} required /></td>
               </tr>
               <tr style={{ display: "none" }}>
-                <td><label>Despatch Doc No:</label></td>
+                <td><label>Despatch Doc No:</label>
+                <span style={{ color: "red",  fontWeight: "bold" }}> *</span></td>
                 <td><input type="text" value={header.despatchDocNo}
-                 onChange={(e) => setHeader({ ...header, despatchDocNo: e.target.value })}  /></td>
+                 onChange={(e) => setHeader({ ...header, despatchDocNo: e.target.value })} required /></td>
               </tr>
               <tr>
-                <td><label>Delivery Note Date:</label></td>
+                <td><label>Delivery Note Date:</label>
+                <span style={{ color: "red",  fontWeight: "bold" }}> *</span></td>
                 <td><input type="date" value={header.deliveryNoteDate} 
-                 onChange={(e) => setHeader({ ...header, deliveryNoteDate: e.target.value })} /></td>
+                 onChange={(e) => setHeader({ ...header, deliveryNoteDate: e.target.value })} required /></td>
               </tr>
               <tr style={{ display: "none" }}>
-                <td><label>Despatched Through:</label></td>
+                <td><label>Despatched Through:</label>
+                <span style={{ color: "red",  fontWeight: "bold" }}> *</span></td>
                 <td><input type="text" value={header.despatchedThrough} 
-                 onChange={(e) => setHeader({ ...header, despatchedThrough: e.target.value })} /></td>
+                 onChange={(e) => setHeader({ ...header, despatchedThrough: e.target.value })} required /></td>
               </tr>
               <tr style={{ display: "none" }}>
-                <td><label>Destination:</label></td>
+                <td><label>Destination:</label>
+                <span style={{ color: "red",  fontWeight: "bold" }}> *</span></td>
                 <td><input type="text" value={header.destination} 
-                 onChange={(e) => setHeader({ ...header, destination: e.target.value })} /></td>
+                 onChange={(e) => setHeader({ ...header, destination: e.target.value })} required /></td>
               </tr>
             </tbody>
           </table>
@@ -650,34 +670,36 @@ const getBillAmount = () => {
           <table style={{ width: "100%" }}>
             <tbody>
               <tr>
-                <td><label>Buyer Name:</label></td>
+                <td><label>Buyer Name:</label>
+                <span style={{ color: "red",  fontWeight: "bold" }}> *</span></td>
                 <td><input type="text" name="buyerName" value={header.buyerName}
-                 onChange={(e) => setHeader({ ...header, buyerName: e.target.value })}  /></td>
+                 onChange={(e) => setHeader({ ...header, buyerName: e.target.value })} required /></td>
               </tr>
               <tr>
-                <td><label>Buyer Address:</label></td>
+                <td><label>Buyer Address:</label><span style={{ color: "red",  fontWeight: "bold" }}> *</span></td>
                 <td><textarea name="buyerAddress" value={header.buyerAddress}
-                 onChange={(e) => setHeader({ ...header, buyerAddress: e.target.value })} ></textarea></td>
+                 onChange={(e) => setHeader({ ...header, buyerAddress: e.target.value })} required ></textarea></td>
               </tr>
               <tr>
-                <td><label>GSTIN:</label></td>
+                <td><label>GSTIN:</label>
+                <span style={{ color: "red",  fontWeight: "bold" }}> *</span></td>
                 <td><input type="text" name="buyerGST" value={header.buyerGST} 
-                 onChange={(e) => setHeader({ ...header, buyerGST: e.target.value })} /></td>
+                 onChange={(e) => setHeader({ ...header, buyerGST: e.target.value })} required /></td>
               </tr>
               <tr>
-                <td><label>State:</label></td>
+                <td><label>State:</label><span style={{ color: "red",  fontWeight: "bold" }}> *</span></td>
                 <td><input type="text" name="buyerState" value={header.buyerState} 
-                 onChange={(e) => setHeader({ ...header, buyerState: e.target.value })} /></td>
+                 onChange={(e) => setHeader({ ...header, buyerState: e.target.value })} required /></td>
               </tr>
               <tr>
-                <td><label>Code:</label></td>
+                <td><label>Code:</label><span style={{ color: "red",  fontWeight: "bold" }}> *</span></td>
                 <td><input type="text" name="buyerCode" value={header.buyerCode} 
-                 onChange={(e) => setHeader({ ...header, buyerCode: e.target.value })} /></td>
+                 onChange={(e) => setHeader({ ...header, buyerCode: e.target.value })} required /></td>
               </tr>
               <tr>
-                <td><label>Place of Supply:</label></td>
+                <td><label>Place of Supply:</label><span style={{ color: "red",  fontWeight: "bold" }}> *</span></td>
                 <td><input type="text" name="buyerPlaceofsupply" value={header.buyerPlaceofsupply} 
-                 onChange={(e) => setHeader({ ...header, buyerPlaceofsupply: e.target.value })} /></td>
+                 onChange={(e) => setHeader({ ...header, buyerPlaceofsupply: e.target.value })} required /></td>
               </tr>
              
             </tbody>
@@ -689,19 +711,19 @@ const getBillAmount = () => {
           <table style={{ width: "100%" }}>
             <tbody>
                <tr>
-                <td><label>Contact Name:</label></td>
+                <td><label>Contact Name:</label><span style={{ color: "red",  fontWeight: "bold" }}> *</span></td>
                 <td><input type="text" name="buyerContactName" value={header.buyerContactName} 
-                  onChange={(e) => setHeader({ ...header, buyerContactName: e.target.value })} /></td>
+                  onChange={(e) => setHeader({ ...header, buyerContactName: e.target.value })} required /></td>
               </tr>
               <tr>
-                <td><label>Email:</label></td>
+                <td><label>Email:</label><span style={{ color: "red",  fontWeight: "bold" }}> *</span></td>
                 <td><input type="text" name="buyerEmail" value={header.buyerEmail} 
-                  onChange={(e) => setHeader({ ...header, buyerEmail: e.target.value })} /></td>
+                  onChange={(e) => setHeader({ ...header, buyerEmail: e.target.value })} required /></td>
               </tr>
               <tr>
-                <td><label>Mobile No:</label></td>
+                <td><label>Mobile No:</label><span style={{ color: "red",  fontWeight: "bold" }}> *</span></td>
                 <td><input type="text" name="buyerMobileNo" value={header.buyerMobileNo} 
-                  onChange={(e) => setHeader({ ...header, buyerMobileNo: e.target.value })} /></td>
+                  onChange={(e) => setHeader({ ...header, buyerMobileNo: e.target.value })} required /></td>
               </tr>
               <tr style={{ display: "none" }}>
                 <td><label>Bill of Lading No:</label></td>
